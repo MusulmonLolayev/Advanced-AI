@@ -93,16 +93,16 @@ These are \emph{independent}. Magesh et al.'s typology separates them for exactl
   & \textcolor{RLBlue}{\textbf{correct, ungrounded}} & only opening the citation \\[4pt]
 \pause
 ``41 hours per week [Art.~182]'' -- Article 182 was retrieved, and misread
-  & incorrect, grounded & reading the article \\[4pt]
+  & incorrect, grounded \emph{in the right article} & reading the article \\[4pt]
 \pause
 ``40 hours per week [Art.~1182]'' -- no such article exists in the corpus
-  & incorrect, ungrounded & an ID existence check \\
+  & \textcolor{RLBlue}{\textbf{correct, ungrounded}} & an ID existence check \\
 \end{tabular}
 \pause
 
 \smallskip
 \footnotesize
-Rows three and four are cheap to catch automatically. Row two is not: every surface signal is right, and a reader who trusts the citation format never opens it.
+Rows three and four are cheap to catch automatically. Row two is not: every surface signal is right, and a reader who trusts the citation format never opens it. (In row three ``grounded'' means only that the right article was retrieved and cited; the claim is not what it says.)
 \end{frame}
 
 % ─── Trajectory scoring ─────────────────────────────────────────────────────
@@ -123,7 +123,7 @@ Rows three and four are cheap to catch automatically. Row two is not: every surf
 \textbf{Tool-call accuracy} -- what fraction of emitted calls were well-formed \emph{and} appropriate. \emph{Here:} did it call \texttt{search} with a query that could plausibly find the rule?
 
 \smallskip
-\textbf{Step accuracy} -- what fraction of steps moved the task forward. A syntactically perfect call that re-runs a query already tried is a failed step.
+\textbf{Step accuracy} -- what fraction of steps moved the task forward. A syntactically perfect call that re-runs a query already tried is a failed step. \emph{Here:} a step moves forward if it brings a new article into the trace, or gives the answer.
 
 \smallskip
 \textbf{Task completion} -- did the final answer meet the goal, including \emph{abstaining} when it should.
@@ -136,25 +136,53 @@ Rows three and four are cheap to catch automatically. Row two is not: every surf
 
 \begin{frame}{Worked Example: Scoring Lecture 1's Trace}
 \footnotesize
-The three-turn trace from Lecture 1: find the working-week limit, then check whether it differs for employees under 18.
+The four-turn trace from Lecture 1 -- a real run of our class agent: find the working-week limit, then check whether it differs for employees under 18.
 \smallskip
 
 \scriptsize
-\begin{tabular}{@{}p{0.09\textwidth}p{0.55\textwidth}p{0.28\textwidth}@{}}
-\textbf{Turn} & \textbf{What happened} & \textbf{Score} \\[3pt]
+\begin{tabular}{@{}p{0.07\textwidth}p{0.62\textwidth}p{0.08\textwidth}p{0.12\textwidth}@{}}
+\textbf{Turn} & \textbf{What happened} & \textbf{Call} & \textbf{Step} \\[3pt]
 \hline\\[-6pt]
-1 & \texttt{search} for the general rule; Article 182 returned and used & good call, step advanced \\[4pt]
-2 & \texttt{search} for the under-18 rule; three candidates, none supporting & good call, step \emph{stalled} \\[4pt]
-3 & \texttt{answer}: 40 hours [Art.~182]; \emph{no supporting article found} for the second half & correct abstention \\
+1 & \texttt{search} for the general rule; Article 182 among the candidates & ok & forward \\[3pt]
+2 & \texttt{fetch\_article[182]}: at most 40 hours a week & ok & forward \\[3pt]
+3 & \texttt{fetch\_article[415]}: 36 hours from 16 to 18, 24 from 15 to 16 & ok & forward \\[3pt]
+4 & \texttt{answer}: 40 hours [Art.~182]; under 18, 36 and 24 hours [Art.~415] & ok & forward \\
 \end{tabular}
 \pause
 
 \smallskip
 \footnotesize
-\textbf{Tool-call accuracy $3/3$. Step accuracy $2/3$. Task completion: partial -- and correctly so.}
+\textbf{Tool-call accuracy $4/4$. Step accuracy $4/4$. Task completion: complete} -- both halves answered, each cited to an article the run fetched.
 
 \pause
-A scorer that only read the last line would record a failure. The trajectory shows an agent that did everything right and reported an honest gap, which is the behaviour we are trying to produce.
+It is still one sampled trajectory. What the trace adds is that you can see \emph{which} step did what.
+\end{frame}
+
+\begin{frame}{Worked Example: Scoring a Run That Abstains}
+\footnotesize
+The minimum-wage run from Lecture 1: seven steps, and the Labor Code states no amount.
+\smallskip
+
+\scriptsize
+\begin{tabular}{@{}p{0.07\textwidth}p{0.62\textwidth}p{0.08\textwidth}p{0.12\textwidth}@{}}
+\textbf{Turn} & \textbf{What happened} & \textbf{Call} & \textbf{Step} \\[3pt]
+\hline\\[-6pt]
+1 & \texttt{search} for the minimum wage & ok & forward \\[2pt]
+2 & \texttt{search} again, with other words; Article 245 appears & ok & forward \\[2pt]
+3 & \texttt{fetch\_article[245]}: the President sets the amount & ok & forward \\[2pt]
+4 & \texttt{search} for an amount in so\textquoteleft m: only articles already listed & ok & \textcolor{RLOrange}{\textbf{stalled}} \\[2pt]
+5 & \texttt{fetch\_article[243]} & ok & forward \\[2pt]
+6 & \texttt{search} for the base calculation amount & ok & forward \\[2pt]
+7 & \texttt{answer}: the Code states no amount [Art.~245] & ok & forward \\
+\end{tabular}
+\pause
+
+\smallskip
+\footnotesize
+\textbf{Tool-call accuracy $7/7$. Step accuracy $6/7$. Task completion: correct abstention} -- none of the $581$ articles states a sum in so\textquoteleft m.
+
+\pause
+A scorer that read only the last line would record a failure, since no number was given. The trajectory shows an agent that did everything right and reported an honest gap, which is the behaviour we are trying to produce.
 \end{frame}
 
 % ─── Groundedness without labels ────────────────────────────────────────────
@@ -164,7 +192,7 @@ A scorer that only read the last line would record a failure. The trajectory sho
   \pause
   \item An agent with no abstention behaviour has a hallucination rate bounded below by the fraction of your queries the corpus cannot answer -- whatever the retrieval stack does.
   \pause
-  \item So ``I did not find support for this'' must be a \emph{first-class outcome}, not a failure path -- which is exactly how Lecture 1's worked trace ended: the final \texttt{answer} reported the gap instead of filling it.
+  \item So ``I did not find support for this'' must be a \emph{first-class outcome}, not a failure path -- which is exactly how Lecture 1's minimum-wage run ended: the final \texttt{answer} reported the gap instead of filling it.
   \pause
   \item Which leaves one problem: measuring abstention normally needs someone to label which queries are unanswerable.
 \end{itemize}

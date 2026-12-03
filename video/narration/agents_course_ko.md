@@ -284,8 +284,8 @@ Format per line: **KO** (the spoken line) · ▸ visual (English, as in `agents_
 ### Section 8 — 평가와 안전
 1. **마지막 섹션은 이 모든 것이 실제로 동작하는지를 묻습니다. 데모는 아무것도 증명하지 못합니다. 데모는 잘 됐기 때문에 고른 한 번의 실행입니다. 단계당 구십오 퍼센트라면, 열 단계 에이전트는 다섯 번 중 약 세 번은 완벽해 보이고, 나머지 두 번은 실패합니다.**
    ▸ ten runs, six green and four red; 0.95¹⁰ = 0.599
-2. **그렇다면 타우 투 벤치는 대화를 어떻게 채점할까요? 얼마나 공손하게 들렸는지가 아닙니다. 최종 데이터베이스를 올바른 풀이가 남겼을 상태와 비교하고, 에이전트가 해야 할 말을 했는지 확인합니다.**
-   ▸ the final database hash against the target hash; plus the required messages
+2. **그렇다면 타우 투 벤치는 대화를 어떻게 채점할까요? 얼마나 공손하게 들렸는지가 아닙니다. 최종 데이터베이스를 올바른 풀이가 남겼을 상태와 비교하고, 일부 과제에서는 에이전트가 해야 할 말을 했는지를 모델이 판정합니다.**
+   ▸ the final database hash against the target hash; plus, on some tasks, assertions about what the agent said, judged by a model
 3. **이렇게 하면 대본이 아니라 결과를 채점하게 됩니다. 올바른 데이터베이스에 도달하는 경로라면 무엇이든 통과하고, 아무것도 바꾸지 않는 올바른 거절도 만점을 받습니다.**
    ▸ two different trajectories reaching the same database state; a refusal with an unchanged database
 4. **이것은 우리 실행에서 나온 실제 리테일 과제, {{agents_course/raw/tau2_retail_trajectory.json: task_id}} 번 과제입니다. 시뮬레이션된 고객, 우리 에이전트, 상점 사이에 메시지 {{agents_course/raw/tau2_retail_trajectory.json: turns}} 개와 도구 호출 {{agents_course/raw/tau2_retail_trajectory.json: tool_calls}} 번이 오갔고, 보상은 {{agents_course/raw/tau2_retail_trajectory.json: reward}}입니다.**
@@ -298,7 +298,7 @@ Format per line: **KO** (the spoken line) · ▸ visual (English, as in `agents_
    ▸ pause card: 3 of 4 trials passed
 8. **패스 캐럿 일은 영 점 칠오입니다. 패스 캐럿 이는 영 점 오입니다. 패스 캐럿 사는 영입니다. 매번 믿을 수는 없다는 뜻입니다.**
    ▸ pass^k = C(3, k) / C(4, k): 0.75, 0.5, 0.25, 0
-9. **리테일 도메인을 과제 {{agents_course/raw/tau2_retail.json: n_tasks}} 개로, 과제마다 {{agents_course/raw/tau2_retail.json: n_trials}} 번씩 실행했고, 딥시크가 우리 에이전트와 고객을 모두 맡았습니다. 패스 캐럿 일은 {{agents_course/raw/tau2_retail.json: pass_1}}, 패스 캐럿 케이는 {{agents_course/raw/tau2_retail.json: pass_hat_k}}까지 떨어졌습니다. 전체 실행 비용은 {{agents_course/raw/tau2_retail.json: cost_usd}}였습니다.**
+9. **리테일 도메인을 과제 {{agents_course/raw/tau2_retail.json: n_tasks}} 개로, 과제마다 {{agents_course/raw/tau2_retail.json: n_trials}} 번씩 실행했고, 딥시크가 우리 에이전트와 고객을 모두 맡았습니다. 패스 캐럿 일은 {{agents_course/raw/tau2_retail.json: pass_1}}, 패스 캐럿 케이는 {{agents_course/raw/tau2_retail.json: pass_hat_k}}까지 떨어졌습니다. 에이전트와 고객 호출에 든 비용은 {{agents_course/raw/tau2_retail.json: cost_usd}}였습니다.**
    ▸ the captured pass^k curve and cost from `raw/tau2_retail.json`
 10. **솔직하게 짚어 둘 점이 하나 있습니다. 이 벤치마크는 원래 일부 검사에 다른 모델을 심판으로 쓰는데, 우리는 그 심판을 딥시크로 바꿨습니다. 그러니 이것은 우리의 숫자이지, 리더보드 숫자가 아닙니다.**
     ▸ the `note` field of `raw/tau2_retail.json`

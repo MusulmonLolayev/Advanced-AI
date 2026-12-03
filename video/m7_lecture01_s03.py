@@ -77,7 +77,7 @@ class S03ReAct(Scene7):
             self.play(FadeIn(better), run_time=0.6)
         self.clear_all()
 
-        card = pause([label("m7_pause_act")])
+        card = pause([label("m7l1_pause_act")])
         with self.say("3.25") as (tr, t):
             self.play(FadeIn(card), run_time=0.6)
         self.hands_on()

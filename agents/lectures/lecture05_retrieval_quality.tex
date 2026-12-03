@@ -30,7 +30,7 @@
   \pause
   \item Scoring them separately is what makes the index possible -- chunk scores can be precomputed -- and it is also what loses the interaction. ``Reduced working time'' and ``employees under eighteen'' both match Article~183 strongly on their own; only reading them \emph{against} the article reveals it states no limit.
   \pause
-  \item \textbf{So use two stages.} Retrieve $50$ candidates cheaply, then rescore those $50$ expensively. You pay the expensive model $50$ times per query instead of $7{,}368$ times.
+  \item \textbf{So use two stages.} Retrieve $50$ candidates cheaply, then rescore those $50$ expensively. You pay the expensive model $50$ times per query instead of $7{,}368$ times (one per article of the course corpus).
   \pause
   \item \textbf{The asymmetry is the whole design:} recall is the first stage's job and cannot be recovered later; precision is the second stage's job and is cheap to buy.
 \end{itemize}
@@ -44,7 +44,7 @@
                minimum height=7mm, align=center},
   lbl/.style={font=\scriptsize, inner sep=2pt, align=center}
 ]
-  \node[band, minimum width=2.9cm] (all)  at (0,0)    {$7{,}368$ chunks};
+  \node[band, minimum width=2.9cm] (all)  at (0,0)    {$7{,}368$ articles};
   \node[band, minimum width=2.2cm] (top50) at (4.3,0)  {top $50$};
   \node[band, minimum width=1.6cm] (top5)  at (8.3,0)  {top $5$};
   \node[band, minimum width=1.9cm, draw=RLGreen] (gen) at (11.2,0) {generator};
@@ -56,7 +56,7 @@
 \vspace{0.8em}
 \small
 \begin{itemize}
-  \item \textbf{The cost asymmetry is the point.} The first stage scores all $7{,}368$ chunks, so it must be cheap. The cross-encoder scores only $50$, so it can afford a forward pass each.
+  \item \textbf{The cost asymmetry is the point.} The first stage scores all $7{,}368$ articles (chunks, at the coarsest cut; a hierarchical index has more), so it must be cheap. The cross-encoder scores only $50$, so it can afford a forward pass each.
   \pause
   \item \textbf{Recall is set at the first arrow:} if the gold article is not among the $50$, nothing downstream can find it.
   \pause
@@ -148,7 +148,7 @@ Art.~182 & normal working time            & $4$ & $2$     & $1/64 + 1/62 = 0.031
   \pause
   \item \textbf{This is why an agent beats a pipeline here.} A fixed pipeline retrieves once. Nothing in one pass of Art.~183 tells a pipeline that a second search is needed.
   \pause
-  \item \textbf{Free ground truth:} the corpus stores \texttt{cross\_references}, so article~A citing article~B gives a two-hop query whose gold answer set is known without an annotator. Build your multi-hop evaluation from that field.
+  \item \textbf{Free ground truth:} the course project's corpus stores \texttt{cross\_references} (the class agent's Labor Code data does not; there the text itself cites articles by number), so article~A citing article~B gives a two-hop query whose gold answer set is known without an annotator. Build your multi-hop evaluation from that field.
 \end{itemize}
 \end{frame}
 
@@ -170,7 +170,7 @@ Art.~182 & normal working time            & $4$ & $2$     & $1/64 + 1/62 = 0.031
   \pause
   \item \textbf{Fusion-in-Decoder} (Izacard \& Grave, 2021) encodes each retrieved passage \emph{separately} -- each paired with the question -- then concatenates the encoder outputs and lets the decoder attend across all of them at once.
   \pause
-  \item Encoding becomes linear in the number of passages and fully parallel, so the same model can read far more: they report Fusion-in-Decoder at $100$ passages reaching $51.4\%$ exact match on Natural Questions, against $47.5\%$ for the RAG-Sequence model of Lewis et al.
+  \item Encoding becomes linear in the number of passages and fully parallel, so the same model can read far more: they report Fusion-in-Decoder at $100$ passages reaching $51.4\%$ exact match on Natural Questions, against $44.5\%$ for the RAG model of Lewis et al. (Izacard \& Grave, Table~1).
   \pause
   \item \textbf{The caveat for this module:} it needs an encoder--decoder you can modify, so it is unavailable behind a hosted chat API. Know it as the reason ``just paste more passages'' is not the only answer to low recall.
 \end{itemize}

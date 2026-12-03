@@ -10,7 +10,8 @@ from lecture_kit import LectureScene as _BaseScene
 N = json.loads((RAW / "l03_numbers.json").read_text())
 
 NARRATION, HEADS = narration(3)
-assert len(HEADS) == 11 and "0.0" in NARRATION and "6.9" in NARRATION and "11.12" in NARRATION
+_cut = cuts("lecture03")      # tools/CUT_HOOKS.md: a cut line / section is gone from the narration on purpose
+assert len(HEADS) + len(_cut["sections"]) == 11 and ("0.0" in NARRATION or "0.0" in _cut["lines"]) and ("6.9" in NARRATION or "6.9" in _cut["lines"]) and ("11.12" in NARRATION or "11.12" in _cut["lines"])
 
 PARTS = {0: label("part_0_random_variables"), 1: label("part_1_key_distributions")}
 

@@ -83,7 +83,7 @@ class S08Design(Scene7):
                 self.play(FadeIn(nxt), run_time=0.5)
             self.clear_all()
 
-        card = pause([label("m7_pause_argument")])
+        card = pause([label("m7l1_pause_argument")])
         with self.say("8.67") as (tr, t):
             self.play(FadeIn(card), run_time=0.6)
         self.hands_on()

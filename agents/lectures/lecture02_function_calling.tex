@@ -107,7 +107,7 @@ The \texttt{search} tool from Lecture 1, written out as the model actually recei
 \begin{itemize}
   \item \textbf{The problem:} a model fine-tuned on an API memorises it as it stood on training day. Real APIs move -- versions bump, arguments get renamed -- and the memorised call silently breaks.
   \pause
-  \item \textbf{APIBench} (Patil et al., 2023) is built to expose this: every call in TorchHub ($94$) and TensorHub ($696$), plus $925$ HuggingFace models -- $1{,}715$ calls that must be written exactly right.
+  \item \textbf{APIBench} (Patil et al., 2023) is built to expose this: every call in TorchHub ($94$) and TensorHub v2 ($626$ after filtering), plus $925$ HuggingFace models -- $1{,}645$ calls that must be written exactly right.
   \pause
   \item \textbf{Retriever-aware training} puts the retrieved documentation into the prompt during training, so the model learns to \emph{read} the doc rather than recall it. When the doc changes at test time, the behaviour changes with it.
   \pause
@@ -185,6 +185,6 @@ The \texttt{search} tool from Lecture 1, written out as the model actually recei
   \pause
   \item Worse, the schema block is the \emph{start} of the cached prefix. Reordering your tools, or regenerating the JSON with different whitespace, invalidates the KV cache from that byte onward -- and the whole trajectory reverts to the uncached rate.
   \pause
-  \item \textbf{Capstone, Sprint 1:} freeze the tool schemas before the first evaluation run. A mid-run edit makes the two halves of the run non-comparable \emph{and} costs about five times as much.
+  \item \textbf{Capstone, Sprint 1:} freeze the tool schemas before the first evaluation run. A mid-run edit makes the two halves of the run non-comparable \emph{and} costs about $5.5\times$ as much.
 \end{itemize}
 \end{frame}

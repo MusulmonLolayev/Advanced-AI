@@ -47,6 +47,27 @@ class Narration(unittest.TestCase):
         self.assertAlmostEqual(N["p_99_k_20"], 0.818, places=3)
 
 
+class Cost2(unittest.TestCase):
+    def test_exact_dollars(self):
+        # 34,500 tokens at $0.15 per million is exactly $0.005175: five decimals, half up, is 0.00518 (not 0.00517)
+        self.assertEqual(N["cost_full_10"], 0.00518)
+        self.assertEqual(N["cost_cached_10"], 0.00094)          # (5,700 * 0.15 + 28,800 * 0.003) / 1e6 = 0.0009414
+        self.assertEqual(N["cache_ratio"], 5.5)                  # 5175 / 941.4 = 5.497
+        self.assertEqual((N["eval_cached"], N["eval_full"]), (0.47, 2.59))   # 500 * 0.0009414, 500 * 0.005175 = 2.5875
+
+
+class ReActPaper(unittest.TestCase):
+    """The slide's claims about Yao et al. 2023, Table 1: ReAct beats Act on both tasks, CoT only on FEVER."""
+    def test_claims_on_the_slide(self):
+        t = N["react_table"]
+        self.assertGreater(t["ReAct"][0], t["Act"][0])
+        self.assertGreater(t["ReAct"][1], t["Act"][1])
+        self.assertLess(t["ReAct"][0], t["CoT"][0])             # HotpotQA: chain of thought alone is ahead
+        self.assertGreater(t["ReAct"][1], t["CoT"][1])          # FEVER: ReAct is ahead
+        for x in (t["ReAct"][1], t["CoT"][1], t["CoT"][0], t["ReAct"][0]):
+            self.assertIn(f"${x}$", SLIDES)
+
+
 class Compounding(unittest.TestCase):
     def test_p_to_the_k(self):
         p = 1.0

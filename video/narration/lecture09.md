@@ -26,17 +26,15 @@ digits on screen. Screen labels are words only.
 (`capture_l09.py`, unit-tested in `test_l09.py`). The 300 days, the total drinks and the hot drinks are the figure
 script's own, regenerated from its seeds (11, 29, 7).
 
-**Slide numbers that disagree with the data** (slides not edited; the narration uses the computed values):
-- *Why Do We Need Correlation?* says the Fahrenheit covariance is **89.3**. That is the rounded 49.6 × 1.8; the data
-  gives 49.56 × 1.8 = **89.2**.
-- *The Fitted Line and Its Residuals* gives the example day as **22.4 °C, 28 cups, predicted 40.5**. The figure script's
-  example day, whose residual is the slide's −12.5, is **25.0 °C, 31.9 cups, predicted 44.4**. No day near 22.4 °C
-  sold 28 cups (the nearest sold 26 and 27, residuals −14.5 and −13.8).
-- *The Two Principal Directions* says the arrows are drawn 2√λ long and then quotes **12.2 and 3.3**. Those are √λ,
-  the standard deviations along v₁ and v₂; the arrows are 24.4 and 6.6 long.
-- *Anscombe's Quartet, Revisited* says that in sets III and IV the point carrying the fit "stands out as a single huge
-  residual". True for set III (3.24). In set IV the far point (19, 12.5) has a residual of exactly **0**: the line
-  passes through it, so the residual plot cannot flag it; only the scatter does. The narration says so.
+**Slide numbers that disagreed with the data (all four fixed in the slides, 2026-11-12; the narration used the computed values throughout):**
+- *Why Do We Need Correlation?* said the Fahrenheit covariance is 89.3 (the rounded 49.6 x 1.8); the data gives
+  49.56 x 1.8 = **89.2**. The slide now says 89.2.
+- *The Fitted Line and Its Residuals* gave the example day as 22.4 C, 28 cups, predicted 40.5, a day not in the data.
+  It now gives the figure script's day, **25.0 C, 31.9 cups, predicted 44.4, residual -12.5**.
+- *The Two Principal Directions* said the arrows are drawn 2 sqrt(lambda) long and then quoted 12.2 and 3.3. The slide now says
+  the arrows span two standard deviations each way and that the standard deviations are **12.2 and 3.3** (arrows 24.4 and 6.6 long).
+- *Anscombe's Quartet, Revisited* said sets III and IV each show "a single huge residual". The slide now says: set III
+  3.24; in set IV the far point (19, 12.5) has residual exactly **0**, so only the scatter shows it.
 
 **Terms to confirm** (new in this lecture):
 - regressiya, chiziqli regressiya (regression, linear regression) · eng kichik kvadratlar usuli (ordinary least

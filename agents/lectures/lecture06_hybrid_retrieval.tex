@@ -100,7 +100,7 @@
   \pause
   \item One vector per \emph{article}, at $d = 1024$ in \texttt{float16}: $7{,}368 \times 1024 \times 2$ bytes $\approx$ \textbf{15\,MB}. That fits anywhere.
   \pause
-  \item One vector per \emph{token}, on the same corpus and the same $d$: roughly $1.4$ million vectors $\approx$ \textbf{2.8\,GB} -- about $185\times$ more, for the same text.
+  \item One vector per \emph{token}, on the same corpus and the same $d$: roughly $1.4$ million vectors (at about $1.4$ tokens per word: $971{,}000 \times 1.4 \approx 1{,}359{,}400$) $\approx$ \textbf{2.8\,GB} -- about $185\times$ more, for the same text.
   \pause
   \item That is the trade in one line: late interaction buys back the detail a single vector threw away, and pays for it in index size. ColBERTv2 (Santhanam et al., 2022) exists mainly to make that bill smaller through compression.
   \pause
@@ -149,9 +149,9 @@
 \begin{itemize}
   \item \textbf{Embeddings are a separate decision from generation.} The agent's language model is a hosted API; the embedding model need not be.
   \pause
-  \item \textbf{Local is viable here.} Encoding $7{,}368$ articles -- about $1.4$ million tokens -- is a one-time job of roughly an hour on a laptop CPU. After that, queries are free, offline and unversioned by anyone else.
+  \item \textbf{Local is viable here.} Encoding $7{,}368$ articles -- about $1.4$ million tokens -- is a one-time job of roughly an hour on a laptop CPU \emph{(an estimate; not measured here)}. After that, queries are free, offline and unversioned by anyone else.
   \pause
-  \item \textbf{A hosted embedding API} costs cents for the same corpus, and removes the download. It also means your index silently depends on someone else's model version.
+  \item \textbf{A hosted embedding API} should cost cents for the same corpus \emph{(also an estimate)}, and removes the download. It also means your index silently depends on someone else's model version.
   \pause
   \item \textbf{Whatever you pick, pin it and record it.} An embedding model change invalidates every vector in your index -- and a recall number computed under a different model is not comparable to last sprint's.
 \end{itemize}

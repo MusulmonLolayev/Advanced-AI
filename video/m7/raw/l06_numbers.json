@@ -1,0 +1,367 @@
+{
+ "uz": {
+  "ids": [
+   "182",
+   "183",
+   "77",
+   "105",
+   "109"
+  ],
+  "avgdl": 57.6,
+  "ranking": [
+   [
+    "182",
+    6.73
+   ],
+   [
+    "183",
+    3.29
+   ],
+   [
+    "77",
+    0.0
+   ],
+   [
+    "105",
+    0.0
+   ],
+   [
+    "109",
+    0.0
+   ]
+  ],
+  "scores": {
+   "182": 6.73,
+   "183": 3.29,
+   "77": 0.0,
+   "105": 0.0,
+   "109": 0.0
+  },
+  "zero_ids": [
+   "105",
+   "109",
+   "77"
+  ],
+  "terms": {
+   "ish": {
+    "n": 2,
+    "idf": 0.875
+   },
+   "vaqtining": {
+    "n": 2,
+    "idf": 0.875
+   },
+   "normal": {
+    "n": 1,
+    "idf": 1.386
+   },
+   "davomiyligi": {
+    "n": 2,
+    "idf": 0.875
+   }
+  },
+  "kw_ranking": [
+   [
+    "182",
+    6.73
+   ],
+   [
+    "183",
+    3.29
+   ],
+   [
+    "77",
+    0.0
+   ],
+   [
+    "105",
+    0.0
+   ],
+   [
+    "109",
+    0.0
+   ]
+  ],
+  "q_rank": "ish vaqtining normal davomiyligi",
+  "q_kw": "ish vaqtining normal davomiyligi",
+  "q_para": "haftalik chegara",
+  "paraphrase_content": [
+   "haftalik",
+   "chegara"
+  ],
+  "paraphrase_scores": {
+   "182": 0.0,
+   "183": 0.0,
+   "77": 0.0,
+   "105": 0.0,
+   "109": 0.0
+  },
+  "paraphrase_in_sample": {
+   "haftalik": 0,
+   "chegara": 0
+  },
+  "lengths": {
+   "182": 24,
+   "183": 126,
+   "77": 21,
+   "105": 87,
+   "109": 30
+  },
+  "length_ratio": 0.19,
+  "articles": 581,
+  "articles_with_word": 56,
+  "articles_found_by_typed": 0,
+  "class_agent_folds": true,
+  "q1_steps": 3,
+  "q1_cited": [
+   "182"
+  ],
+  "q1_hours": [
+   "40"
+  ],
+  "art_182_forty": true
+ },
+ "uk": {
+  "ids": [
+   "WTR 4",
+   "WTR 5A",
+   "WTR 13",
+   "WTR 19",
+   "NMWA 9"
+  ],
+  "avgdl": 274.6,
+  "ranking": [
+   [
+    "WTR 4",
+    4.5
+   ],
+   [
+    "WTR 5A",
+    4.16
+   ],
+   [
+    "WTR 13",
+    0.0
+   ],
+   [
+    "WTR 19",
+    0.0
+   ],
+   [
+    "NMWA 9",
+    0.0
+   ]
+  ],
+  "scores": {
+   "WTR 4": 4.5,
+   "WTR 5A": 4.16,
+   "WTR 13": 0.0,
+   "WTR 19": 0.0,
+   "NMWA 9": 0.0
+  },
+  "zero_ids": [
+   "NMWA 9",
+   "WTR 13",
+   "WTR 19"
+  ],
+  "terms": {
+   "maximum": {
+    "n": 2,
+    "idf": 0.875
+   },
+   "weekly": {
+    "n": 1,
+    "idf": 1.386
+   },
+   "working": {
+    "n": 2,
+    "idf": 0.875
+   },
+   "time": {
+    "n": 2,
+    "idf": 0.875
+   }
+  },
+  "kw_ranking": [
+   [
+    "WTR 4",
+    4.5
+   ],
+   [
+    "WTR 5A",
+    4.16
+   ],
+   [
+    "WTR 13",
+    0.0
+   ],
+   [
+    "WTR 19",
+    0.0
+   ],
+   [
+    "NMWA 9",
+    0.0
+   ]
+  ],
+  "q_rank": "maximum weekly working time",
+  "q_kw": "maximum weekly working time",
+  "q_para": "how long is the standard workweek",
+  "paraphrase_content": [
+   "standard",
+   "workweek"
+  ],
+  "paraphrase_scores": {
+   "WTR 4": 0.0,
+   "WTR 5A": 0.0,
+   "WTR 13": 0.0,
+   "WTR 19": 0.0,
+   "NMWA 9": 0.0
+  },
+  "paraphrase_in_sample": {
+   "standard": 0,
+   "workweek": 0
+  },
+  "lengths": {
+   "WTR 4": 491,
+   "WTR 5A": 141,
+   "WTR 13": 646,
+   "WTR 19": 41,
+   "NMWA 9": 54
+  },
+  "length_ratio": 0.29,
+  "articles": 118,
+  "split": {
+   "corpus": [
+    "worker\u2019s"
+   ],
+   "typed": [
+    "worker's"
+   ]
+  },
+  "normal_forms_keep": {
+   "NFC": true,
+   "NFD": true,
+   "NFKC": true,
+   "NFKD": true
+  },
+  "articles_with_curly": 39,
+  "articles_with_ascii": 1,
+  "class_agent_folds": true,
+  "q1_first_action": "search[maximum weekly working time]",
+  "q1_first_hit": "WTR 4",
+  "q1_cited": [
+   "WTR 4",
+   "WTR 5A"
+  ],
+  "q1_hours": [
+   "48",
+   "8",
+   "40"
+  ]
+ },
+ "k1": 1.2,
+ "b": 0.75,
+ "sat": {
+  "1": 0.4545,
+  "2": 0.625,
+  "3": 0.7143,
+  "10": 0.8929
+ },
+ "sat_2dp": {
+  "1": 0.45,
+  "2": 0.63,
+  "3": 0.71,
+  "10": 0.89
+ },
+ "sat_pause": 0.71,
+ "sat_pause_gain": 0.09,
+ "codepoints": {
+  "okina": "U+02BB",
+  "tutuq": "U+02BC",
+  "ascii": "U+0027",
+  "curly": "U+2019"
+ },
+ "categories": {
+  "okina": "Lm",
+  "tutuq": "Lm",
+  "ascii": "Po",
+  "curly": "Pf"
+ },
+ "split": {
+  "corpus": [
+   "o\u02bbrtacha"
+  ],
+  "typed": [
+   "o",
+   "rtacha"
+  ],
+  "pasted": [
+   "o",
+   "rtacha"
+  ]
+ },
+ "normal_forms_keep": {
+  "NFC": true,
+  "NFD": true,
+  "NFKC": true,
+  "NFKD": true
+ },
+ "project_articles": 7368,
+ "project_words": 971000,
+ "million": 1000000,
+ "passes_cross": 7368,
+ "passes_bi": 1,
+ "passes_cross_million": 1000000,
+ "growth": 136,
+ "batch": 64,
+ "passes_batch": 128,
+ "negatives": 63,
+ "batch_pause": 128,
+ "passes_batch_pause": 256,
+ "negatives_pause": 127,
+ "dpr_points": [
+  9,
+  19
+ ],
+ "years": {
+  "karpukhin": 2020,
+  "e5": 2022,
+  "gte": 2023,
+  "bge_m3": 2024,
+  "mteb": 2022,
+  "colbert": 2020,
+  "colbertv2": 2022,
+  "robertson": 2009
+ },
+ "mteb_families": 8,
+ "seq_limit": 512,
+ "languages_bge": 100,
+ "dim_factor": 4,
+ "words_per_article": 132,
+ "dim": 1024,
+ "bytes": 2,
+ "dim_pause": 2048,
+ "tokens_per_word": 1.4,
+ "tokens": 1359400,
+ "article_bytes": 15089664,
+ "token_bytes": 2784051200,
+ "article_mb": 15,
+ "token_gb": 2.8,
+ "ratio": 185,
+ "tokens_millions": 1.4,
+ "article_mb_pause": 30,
+ "token_gb_pause": 5.6,
+ "ratio_pause": 185,
+ "sprint": 2,
+ "k_values": [
+  5,
+  50
+ ],
+ "candidates": 50,
+ "k1_range": [
+  1.2,
+  2.0
+ ],
+ "repeats": 10
+}

@@ -87,9 +87,9 @@
 \begin{frame}{Worked Example: Where the Under-18 Limit Actually Lives}
 \small
 \begin{itemize}
-  \item Lecture~1 left a loose end. The agent answered ``40 hours'' from Article~182, searched for the under-18 rule, got three candidates, and \emph{abstained} because none stated a limit.
+  \item Lecture~1 left a loose end. With no tools the same model gave the right hours (36 and 24) but cited Article~183. With the search tool the agent got five candidates (182, 184, 397, 415, 427), fetched 182 and 415, and cited 415.
   \pause
-  \item It was right to abstain. Here is the actual layout of the corpus:
+  \item Why was 183 the wrong citation? Here is the actual layout of the corpus:
 \end{itemize}
 \pause
 \centering
@@ -98,16 +98,16 @@
 \textbf{Article} & \textbf{Says} & \textbf{Answers the question?} \\
 \hline
 Art.~182 & normal working time: $40$ h / week & the first half only \\
-Art.~183 & reduced hours for some categories, full pay & names no category, no number \\
+Art.~183 & lists who gets reduced hours (under 18 too); points to Art.~415 & no number \\
 Art.~185 & daily limit: $8$ h in a five-day week & no \\
-\textcolor{RLGreen}{\textbf{Art.~415--416}} & \textcolor{RLGreen}{\textbf{16--18: 36\,h; 15--16: 24\,h}} & \textcolor{RLGreen}{\textbf{yes}} \\
+\textcolor{RLGreen}{\textbf{Art.~415}} & \textcolor{RLGreen}{\textbf{16--18: 36\,h; 15--16: 24\,h}} & \textcolor{RLGreen}{\textbf{yes}} \\
 \end{tabular}
 \pause
 
 \vspace{0.4em}
 \small
 \begin{itemize}
-  \item The answer is not in the working-time chapter at all -- it is more than two hundred articles away, in the chapter on the labour of minors. \textbf{Article~183 is a decoy:} it matches the query's wording closely and contains no number.
+  \item The answer is not in the working-time chapter at all -- it is more than two hundred articles away, in Chapter~25, on the work of people who need strong social and legal protection (minors among them). \textbf{Article~183 is a decoy:} it matches the query's wording closely, names the right group and even points to Art.~415 by number, but states no hours. (Art.~416 gives the \emph{daily} limit.)
 \end{itemize}
 \end{frame}
 
@@ -135,45 +135,40 @@ Art.~185 & daily limit: $8$ h in a five-day week & no \\
   rowlbl/.style={font=\tiny, anchor=east, inner sep=2pt}
 ]
   \def\rowh{0.46}
-  % --- the article itself ---
+  % --- the article itself: the real text of Art. 415, a heading and two paragraphs, 579 characters; widths are proportional to characters ---
   \node[rowlbl] at (-0.12,2.72) {\textbf{Art.~415}};
-  \node[piece, minimum width=1.85cm] at (0,2.6)  {heading};
-  \node[piece, minimum width=3.05cm] at (1.8,2.6) {1. aged 16--18 $\rightarrow$ 36 h/wk};
-  \node[piece, minimum width=2.85cm] at (4.8,2.6) {2. aged 15--16 $\rightarrow$ 24 h/wk};
-  \node[piece, minimum width=2.45cm] at (7.6,2.6) {3. students $\rightarrow$ half};
+  \node[piece, minimum width=1.64cm] at (0cm,2.6)  {heading};
+  \node[piece, minimum width=4.40cm] at (1.65cm,2.6) {\P1: 16--18: 36 h; 15--16: 24 h};
+  \node[piece, minimum width=4.33cm] at (6.07cm,2.6) {\P2: students $\rightarrow$ half};
 
-  % --- fixed size ---
+  % --- fixed size: every 150 characters ---
   \node[rowlbl] at (-0.12,1.92) {fixed-size};
-  \node[bad,  minimum width=2.55cm] at (0,1.8)   {heading + ``aged 16--18\dots''};
-  \node[bad,  minimum width=2.55cm] at (2.5,1.8) {``\dots36 h/wk'' + cl.~2};
-  \node[piece,minimum width=2.55cm] at (5.0,1.8) {cl.~2 + cl.~3};
-  \node[piece,minimum width=2.55cm] at (7.5,1.8) {cl.~3};
+  \node[bad,  minimum width=2.69cm] at (0cm,1.8)    {heading + ``16--18\dots''};
+  \node[bad,  minimum width=2.69cm] at (2.70cm,1.8) {``\dots36 h; 15--16\dots''};
+  \node[piece,minimum width=2.69cm] at (5.40cm,1.8) {\P2 (start)};
+  \node[piece,minimum width=2.32cm] at (8.09cm,1.8) {\P2 (end)};
 
   % --- sentence ---
   \node[rowlbl] at (-0.12,1.22) {sentence};
-  \node[bad,  minimum width=1.85cm] at (0,1.1)   {heading alone};
-  \node[good, minimum width=3.05cm] at (1.8,1.1) {clause 1};
-  \node[piece,minimum width=2.85cm] at (4.8,1.1) {clause 2};
-  \node[piece,minimum width=1.35cm] at (7.6,1.1) {cl.~3a};
-  \node[piece,minimum width=1.10cm] at (8.9,1.1) {cl.~3b};
+  \node[bad,  minimum width=1.64cm] at (0cm,1.1)    {heading alone};
+  \node[good, minimum width=4.40cm] at (1.65cm,1.1) {\P1};
+  \node[piece,minimum width=4.33cm] at (6.07cm,1.1) {\P2};
 
   % --- semantic ---
   \node[rowlbl] at (-0.12,0.52) {semantic};
-  \node[good, minimum width=4.90cm] at (0,0.4)   {heading + clause 1};
-  \node[piece,minimum width=2.85cm] at (4.8,0.4) {clause 2};
-  \node[piece,minimum width=2.45cm] at (7.6,0.4) {clause 3};
+  \node[good, minimum width=6.05cm] at (0cm,0.4)    {heading + \P1};
+  \node[piece,minimum width=4.33cm] at (6.07cm,0.4) {\P2};
 
   % --- hierarchical ---
   \node[rowlbl] at (-0.12,-0.18) {hierarchical};
-  \node[good, minimum width=3.05cm] at (1.8,-0.3) {heading $+$ clause 1};
-  \node[piece,minimum width=2.85cm] at (4.8,-0.3) {heading $+$ clause 2};
-  \node[piece,minimum width=2.45cm] at (7.6,-0.3) {heading $+$ cl.~3};
-  \node[piece,minimum width=10.4cm, draw=RLGreen] at (0,-0.95) {parent: the whole article};
+  \node[good, minimum width=4.40cm] at (1.65cm,-0.3) {heading $+$ \P1};
+  \node[piece,minimum width=4.33cm] at (6.07cm,-0.3) {heading $+$ \P2};
+  \node[piece,minimum width=10.4cm, draw=RLGreen] at (0cm,-0.95) {parent: the whole article};
 \end{tikzpicture}
 
 \vspace{0.4em}
 \footnotesize
-Query: \emph{``how many hours may a 17-year-old work?''} --- \textcolor{RLGreen}{\textbf{green}} chunks answer it alone, \textcolor{RLOrange}{\textbf{orange}} chunks cannot.
+Art.~415 is a heading and two paragraphs, 579 characters; fixed-size cuts every 150. Query: \emph{``how many hours may a 17-year-old work?''} --- \textcolor{RLGreen}{\textbf{green}} chunks answer it alone, \textcolor{RLOrange}{\textbf{orange}} chunks cannot.
 \end{frame}
 
 \begin{frame}{What Each Cut Does to One Query}
@@ -181,7 +176,7 @@ Query: \emph{``how many hours may a 17-year-old work?''} --- \textcolor{RLGreen}
 \begin{itemize}
   \item \textbf{Fixed-size} -- cut every $N$ characters. Cheap, uniform, and blind: the boundary lands between \emph{``aged sixteen to eighteen''} and \emph{``thirty-six hours''}, so neither chunk answers the query. Overlapping windows reduce this but do not remove it.
   \pause
-  \item \textbf{Sentence} -- cut at sentence ends. Clause~1 survives intact, so the query is answerable. But the heading becomes a chunk of its own that states no rule, and a two-sentence clause still splits.
+  \item \textbf{Sentence} -- cut at sentence ends. Paragraph~1 survives intact, so the query is answerable. But the heading becomes a chunk of its own that states no rule, and a two-sentence clause still splits.
   \pause
   \item \textbf{Semantic} -- merge adjacent sentences while they stay on one topic, cut when the topic shifts. The heading is absorbed into the clause it introduces. Costs an embedding pass over the corpus at build time.
   \pause

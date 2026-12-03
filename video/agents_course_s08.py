@@ -69,7 +69,7 @@ class S08Grading(LectureScene):
             self.play(FadeIn(final), run_time=0.5)
             self.cue(tr, t, {"en": "with the state a correct solution"})
             self.play(FadeIn(target), FadeIn(eq), run_time=0.6)
-            self.cue(tr, t, {"en": "checks the agent said"})
+            self.cue(tr, t, {"en": "has a model judge"})
             self.play(FadeIn(msgs), run_time=0.4)
         self.clear_all()
 
@@ -231,7 +231,7 @@ class S08Results(LectureScene):
                       run_time=0.6)
             self.cue(tr, t, {"en": "fell to"})
             self.play(*[GrowFromEdge(r, DOWN) for r in rects[1:]], *[FadeIn(x) for x in tops[1:]], run_time=0.7)
-            self.cue(tr, t, {"en": "The whole run cost"})
+            self.cue(tr, t, {"en": "calls cost"})
             self.play(FadeIn(cost), run_time=0.4)
 
         # the caveat, in the run file's own words

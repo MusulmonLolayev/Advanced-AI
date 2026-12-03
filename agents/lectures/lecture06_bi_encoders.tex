@@ -46,8 +46,8 @@
 \]
 \vspace{-0.6em}
 
-\textbf{$f(q,D)$} -- times the term occurs here. \emph{``week'' occurs once in Article 182.}\\
-\textbf{IDF} -- rarity, $\ln\!\big(1 + \frac{N - n(q) + 0.5}{n(q)+0.5}\big)$. \emph{``week'' is in 1 of 5 articles; ``working'' in 3.}\\
+\textbf{$f(q,D)$} -- times the term occurs here. \emph{``normal'' occurs only in Article 182.}\\
+\textbf{IDF} -- rarity, $\ln\!\big(1 + \frac{N - n(q) + 0.5}{n(q)+0.5}\big)$. \emph{``normal'' is in 1 of 5 articles; ``ish'' in 2.}\\
 \textbf{$k_1$} -- how fast repeats stop helping, typically $1.2$--$2.0$.\\
 \textbf{$b$} -- how much to punish long documents, typically $0.75$.
 \end{rldefinition}
@@ -55,28 +55,30 @@
 
 \begin{frame}{Worked Example: Ranking Five Articles}
 \small
-\textbf{Query:} \texttt{working time hours per week}. Five provisions, average length $15.2$ tokens.
+\textbf{Query:} \texttt{ish vaqtining normal davomiyligi} (the first search of the recorded run). Five real articles of the Labor Code, average length $57.6$ tokens.
 \smallskip
 \pause
 
 \centering
+\footnotesize\setlength{\tabcolsep}{3pt}
 \begin{tabular}{l|r|l}
-Article & BM25 & what it is about \\
+Article & BM25 & title (what it is about) \\
 \hline
-\textbf{182} & \textbf{5.85} & normal working time, 40 hours per week \\
-183          & 1.46          & reduced working time for some categories \\
-241          & 0.54          & annual leave \\
-220          & 0.00          & payment of wages \\
-99           & 0.00          & form of the employment contract \\
+\textbf{182} & \textbf{6.73} & Ish vaqtining normal davomiyligi \emph{(normal working time)} \\
+183          & 3.29          & Ish vaqtining qisqartirilgan davomiyligi \emph{(reduced working time)} \\
+77           & 0.00          & Jamoa shartnomasiga o\textquoteleft zgartish va qo\textquoteleft shimchalar kiritish \emph{(amending a collective agreement)} \\
+105          & 0.00          & Mehnat shartnomasi shartlarining haqiqiy emasligi \emph{(invalid contract terms)} \\
+109          & 0.00          & Mehnat shartnomasini ro\textquoteleft yxatdan o\textquoteleft tkazish \emph{(registering a contract)} \\
 \end{tabular}
 
-\vspace{0.6em}
+\vspace{0.4em}
 \raggedright
+\small
 \pause
 \begin{itemize}
-  \item The ranking is driven by \textbf{rarity}, not by counts: $\mathrm{IDF}(\text{``week''}) = 1.386$ against $\mathrm{IDF}(\text{``working''}) = 0.539$, because ``working'' appears in three of the five articles and ``week'' in one.
+  \item The ranking is driven by \textbf{rarity}, not by counts: $\mathrm{IDF}(\text{``normal''}) = 1.386$ against $\mathrm{IDF}(\text{``ish''}) = 0.875$, because ``ish'' appears in two of the five articles and ``normal'' in one. Article 182 is also far shorter (24 tokens against 126 for Article 183), which the length factor rewards.
   \pause
-  \item Two articles score exactly $0$ -- they share no query term at all. A sparse index does not rank them badly; it never sees them.
+  \item Three articles score exactly $0$ -- they share no query term at all. A sparse index does not rank them badly; it never sees them.
 \end{itemize}
 \end{frame}
 
@@ -87,7 +89,7 @@ Article & BM25 & what it is about \\
 \begin{itemize}
   \item \textbf{Why:} an article that says ``working time'' ten times is not ten times more about working time. Raw counts would let one long, repetitive document dominate every query.
   \pause
-  \item The $k_1$ term saturates: at $k_1 = 1.2$ the first occurrence buys $0.46$ of the maximum, the second takes it to $0.63$, and the tenth only to $0.89$.
+  \item The $k_1$ term saturates: at $k_1 = 1.2$ the first occurrence buys $0.45$ of the maximum, the second takes it to $0.63$, and the tenth only to $0.89$.
   \pause
   \item $b$ does the matching job for length -- dividing by $|D|/\mathrm{avgdl}$ so a long article cannot win on sheer size.
 \end{itemize}
@@ -104,9 +106,9 @@ Article & BM25 & what it is about \\
 \begin{itemize}
   \item Same corpus, two queries with the \emph{same meaning}.
   \pause
-  \item \texttt{working time hours week} $\rightarrow$ Article 182 at $4.53$, comfortably first.
+  \item \texttt{ish vaqtining normal davomiyligi} $\rightarrow$ Article 182 at $6.73$, comfortably first.
   \pause
-  \item \texttt{how long is the standard workweek} $\rightarrow$ after stopwords are removed the content words are \texttt{standard} and \texttt{workweek}. Neither appears anywhere in the corpus, so \textbf{every article scores exactly $0$}.
+  \item \texttt{haftalik chegara} (``weekly limit'') $\rightarrow$ both words are content words already, and neither appears in any of the five articles, so \textbf{every article scores exactly $0$}.
   \pause
   \item Article 182 is not ranked badly here. It is \emph{unreachable}: no threshold, no reranker and no amount of $k$ will surface a document the index scored zero.
 \end{itemize}

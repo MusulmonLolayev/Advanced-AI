@@ -1,0 +1,3 @@
+# How a voice should say a term (written form -> spoken form). Recorded by tools.set_spoken_form; the voice does not read
+# this file yet. voice: null = every voice of the language. `history` keeps the forms an entry had before.
+forms: []

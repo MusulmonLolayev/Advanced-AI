@@ -10,7 +10,8 @@ from lecture_kit import LectureScene as _BaseScene
 N = json.loads((RAW / "l02_numbers.json").read_text())
 
 NARRATION, HEADS = narration(2)
-assert len(HEADS) == 10 and "0.0" in NARRATION and "6.5" in NARRATION and "10.10" in NARRATION
+_cut = cuts("lecture02")      # tools/CUT_HOOKS.md: a cut line / section is gone from the narration on purpose
+assert len(HEADS) + len(_cut["sections"]) == 10 and ("0.0" in NARRATION or "0.0" in _cut["lines"]) and ("6.5" in NARRATION or "6.5" in _cut["lines"]) and ("10.10" in NARRATION or "10.10" in _cut["lines"])
 
 PARTS = {0: label("part_0_conditional_probability_and_independence"),
          1: label("part_1_bayes_theorem")}

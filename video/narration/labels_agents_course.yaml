@@ -1259,8 +1259,8 @@ ac_s8_expected_db:
 
 # agent course §8, agent course
 ac_s8_required_messages:
-  en: "+ required messages"
-  ko: "+ 필수 메시지"
+  en: "+ judged assertions"
+  ko: "+ 모델이 판정하는 단언"
 
 # agent course §8, agent course
 ac_s8_path_a:
@@ -1463,149 +1463,9 @@ ac_s8_step_eval:
   ko: "전체 평가: 반복 시행, 구간, 인젝션"
 
 # agent course
-ac_s4_full_rate:
-  en: "full rate"
-  ko: "정가"
-
-# agent course
-ac_compress_note:
-  en: "drop duplicates, invent nothing"
-  ko: "중복 제거, 지어내지 않음"
-
-# agent course
-ac_s4_retry_fixes:
-  en: "randomness"
-  ko: "무작위성"
-
-# agent course
-ac_pos_last:
-  en: "last"
-  ko: "끝"
-
-# agent course
-ac_s4_planner:
-  en: "planner"
-  ko: "계획자"
-
-# agent course
-ac_s4_write:
-  en: "write"
-  ko: "쓰기"
-
-# agent course
-ac_s5_fail_augment:
-  en: "too much pasted"
-  ko: "너무 많이 붙여 넣음"
-
-# agent course
-ac_doc_store:
-  en: "document store"
-  ko: "문서 저장소"
-
-# agent course
-ac_s5_augment:
-  en: "augment"
-  ko: "보강"
-
-# agent course
-ac_kv_store:
-  en: "key-value store"
-  ko: "키-값 저장소"
-
-# agent course
-ac_s4_read:
-  en: "read"
-  ko: "읽기"
-
-# agent course
-ac_s5_chunk:
-  en: "chunk"
-  ko: "청크 분할"
-
-# agent course
-ac_doc_note:
-  en: "searched by content"
-  ko: "내용으로 검색"
-
-# agent course
-ac_s5_fail_retrieve:
-  en: "the right chunk missed"
-  ko: "맞는 청크를 놓침"
-
-# agent course
-ac_s5_fail_generate:
-  en: "an unsupported answer"
-  ko: "근거 없는 답"
-
-# agent course
-ac_s5_searches:
-  en: "searches"
-  ko: "검색"
-
-# agent course
-ac_s5_retrieve:
-  en: "retrieve"
-  ko: "검색"
-
-# agent course
-ac_s5_fail_chunk:
-  en: "a rule cut in two"
-  ko: "규칙이 둘로 잘림"
-
-# agent course
-ac_truncate_note:
-  en: "drop the oldest turns"
-  ko: "가장 오래된 턴을 버림"
-
-# agent course
-ac_pos_middle:
-  en: "middle"
-  ko: "중간"
-
-# agent course
-ac_s5_tasks:
-  en: "tasks"
-  ko: "과제"
-
-# agent course
-ac_episodic:
-  en: "episodic buffer"
-  ko: "에피소드 버퍼"
-
-# agent course
-ac_s4_escalate_fixes:
-  en: "everything else"
-  ko: "그 밖의 모든 것"
-
-# agent course
-ac_episodic_note:
-  en: "past sessions"
-  ko: "지난 세션들"
-
-# agent course
-ac_s5_generate:
-  en: "generate"
-  ko: "생성"
-
-# agent course
 ac_pos_first:
   en: "first"
   ko: "처음"
-
-# agent course
-ac_s5_passed:
-  en: "passed"
-  ko: "통과"
-
-# agent course
-ac_s4_worker:
-  en: "worker"
-  ko: "작업자"
-
-# agent course
-ac_s4_other:
-  en: "other"
-  ko: "기타"
 
 # agent course
 ac_summarise_note:
@@ -1613,11 +1473,151 @@ ac_summarise_note:
   ko: "요약이 틀릴 수 있음"
 
 # agent course
-ac_kv_note:
-  en: "small exact facts"
-  ko: "작고 정확한 사실"
+ac_episodic:
+  en: "episodic buffer"
+  ko: "에피소드 버퍼"
+
+# agent course
+ac_doc_store:
+  en: "document store"
+  ko: "문서 저장소"
+
+# agent course
+ac_s5_tasks:
+  en: "tasks"
+  ko: "과제"
+
+# agent course
+ac_s5_fail_generate:
+  en: "an unsupported answer"
+  ko: "근거 없는 답"
+
+# agent course
+ac_pos_middle:
+  en: "middle"
+  ko: "중간"
+
+# agent course
+ac_compress_note:
+  en: "drop duplicates, invent nothing"
+  ko: "중복 제거, 지어내지 않음"
+
+# agent course
+ac_s4_other:
+  en: "other"
+  ko: "기타"
+
+# agent course
+ac_s5_chunk:
+  en: "chunk"
+  ko: "청크 분할"
+
+# agent course
+ac_kv_store:
+  en: "key-value store"
+  ko: "키-값 저장소"
+
+# agent course
+ac_s5_retrieve:
+  en: "retrieve"
+  ko: "검색"
+
+# agent course
+ac_s4_full_rate:
+  en: "full rate"
+  ko: "정가"
+
+# agent course
+ac_truncate_note:
+  en: "drop the oldest turns"
+  ko: "가장 오래된 턴을 버림"
+
+# agent course
+ac_episodic_note:
+  en: "past sessions"
+  ko: "지난 세션들"
+
+# agent course
+ac_s5_passed:
+  en: "passed"
+  ko: "통과"
+
+# agent course
+ac_s5_fail_augment:
+  en: "too much pasted"
+  ko: "너무 많이 붙여 넣음"
+
+# agent course
+ac_s4_worker:
+  en: "worker"
+  ko: "작업자"
+
+# agent course
+ac_s5_augment:
+  en: "augment"
+  ko: "보강"
+
+# agent course
+ac_s5_fail_retrieve:
+  en: "the right chunk missed"
+  ko: "맞는 청크를 놓침"
+
+# agent course
+ac_pos_last:
+  en: "last"
+  ko: "끝"
+
+# agent course
+ac_s4_retry_fixes:
+  en: "randomness"
+  ko: "무작위성"
+
+# agent course
+ac_s5_generate:
+  en: "generate"
+  ko: "생성"
+
+# agent course
+ac_s4_read:
+  en: "read"
+  ko: "읽기"
+
+# agent course
+ac_s5_fail_chunk:
+  en: "a rule cut in two"
+  ko: "규칙이 둘로 잘림"
 
 # agent course
 ac_s4_fallback_fixes:
   en: "a bad component"
   ko: "잘못된 구성 요소"
+
+# agent course
+ac_s4_escalate_fixes:
+  en: "everything else"
+  ko: "그 밖의 모든 것"
+
+# agent course
+ac_doc_note:
+  en: "searched by content"
+  ko: "내용으로 검색"
+
+# agent course
+ac_kv_note:
+  en: "small exact facts"
+  ko: "작고 정확한 사실"
+
+# agent course
+ac_s4_write:
+  en: "write"
+  ko: "쓰기"
+
+# agent course
+ac_s5_searches:
+  en: "searches"
+  ko: "검색"
+
+# agent course
+ac_s4_planner:
+  en: "planner"
+  ko: "계획자"

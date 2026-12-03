@@ -33,7 +33,8 @@ if UK:                                          # the other languages are merged
     NARRATION, HEADS = parse((narration_dir() / "m7_lecture01_en.md").read_text(), single="en")
 else:
     NARRATION, HEADS = parse((narration_dir() / "m7_lecture01.md").read_text())
-assert len(HEADS) == 10 and "0.0" in NARRATION and "10.86" in NARRATION
+_cut = cuts("m7_lecture01")      # tools/CUT_HOOKS.md: a cut line / section is gone from the narration on purpose
+assert len(HEADS) + len(_cut["sections"]) == 10 and ("0.0" in NARRATION or "0.0" in _cut["lines"]) and ("10.86" in NARRATION or "10.86" in _cut["lines"])
 
 # What each law's scenes point at: a provision id, and the words of it to light (all asserted in test_class_agent.py)
 FACT = {

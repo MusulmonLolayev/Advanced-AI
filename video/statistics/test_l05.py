@@ -189,6 +189,34 @@ class Draft2AddedLines(unittest.TestCase):
         self.assertGreater(D["ce_wrong_ratio"], 20)
 
 
+class HeavyTailBetweenIslands(unittest.TestCase):
+    """Slide "One Huge Order Changes Everything" and narration 4.4: between the 0-run island (1.4) and the
+    1-run island (2.7) there are averages in principle, but almost none in practice."""
+
+    @staticmethod
+    def exact_sum_distribution(n=30):
+        pop = {1: 0.6, 2: 0.3, 3: 0.05, 40: 0.05}          # 12 / 6 / 1 / 1 of every 20 orders
+        dist = {0: 1.0}
+        for _ in range(n):
+            nxt = {}
+            for s, p in dist.items():
+                for v, q in pop.items():
+                    nxt[s + v] = nxt.get(s + v, 0.0) + p * q
+            dist = nxt
+        return dist
+
+    def test_each_run_adds_about_1_3(self):
+        ordinary = 27 / 19
+        self.assertEqual(round((40 - ordinary) / 30, 1), 1.3)            # it replaces an ordinary order
+
+    def test_almost_no_average_between_islands(self):
+        dist = self.exact_sum_distribution()
+        self.assertAlmostEqual(sum(dist.values()), 1.0)
+        between = sum(p for s, p in dist.items() if 1.7 < s / 30 < 2.3)
+        self.assertLess(between, 0.005)                                   # "almost no average"
+        self.assertGreater(between, 0.0)                                  # but "none exists" would be false
+
+
 class Sources(unittest.TestCase):
     def test_saved_json_is_fresh(self):
         saved = json.loads((C.OUT / "l05_numbers.json").read_text())

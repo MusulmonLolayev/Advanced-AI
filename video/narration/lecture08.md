@@ -28,11 +28,9 @@ numbers spelled for the ear, digits on screen. Screen labels are words only.
 (`capture_l08.py`, unit-tested in `test_l08.py`). Lecture 3's arrivals and Lecture 5's espresso shots are regenerated
 from their own seeds.
 
-**Slide discrepancy (slides not edited):** *Worked Example: What a Gaussian Needs* gives Σxᵢ = 1195.2 and
-Σxᵢ² = 35777.1. Those are 40 × 29.88 and 40 × (29.88² + 1.27²), rebuilt from the rounded estimates. The 40 shots
-themselves (Lecture 5's seed 11) give **Σxᵢ = 1195.09** and **Σxᵢ² = 35770.56**; the narration uses these, and they
-still return x̄ = 29.88 and σ̂ = 1.27. The second sum is too far off (6.5) to blame on rounding alone, so the slide
-should take the computed values.
+**Slide discrepancy (fixed 2026-11-12):** *Worked Example: What a Gaussian Needs* gave Σxᵢ = 1195.2 and
+Σxᵢ² = 35777.1, rebuilt from the rounded estimates. The slide now quotes what the 40 shots (Lecture 5's seed 11)
+give, **Σxᵢ = 1195.1** and **Σxᵢ² = 35770.6**, as the narration does.
 
 **Terms to confirm** (new in this lecture; proposed, for the instructor):
 - **eksponensial oila** (exponential family). Kept apart from the approved «eksponensial taqsimot» (Lecture 4): one is

@@ -73,7 +73,7 @@ screen shows the model's own answer.
     ▸ the loop: Thought → Action → Observation → back to Thought; an exit to Answer
 22. **The thought is exactly the place where the model can write: "that search gave nothing useful; I will narrow the query".**
 23. **Every turn the model re-reads the whole text written so far and writes the next thought. Nothing else is remembered.**
-24. **In Yao and colleagues' experiments, the mixed loop beat both simple ways, on question answering and on interactive tasks.**
+24. **In Yao and colleagues' experiments, the mixed loop beat acting only on question answering, and on interactive tasks it beat imitation and reinforcement learning. Against thinking only the picture is mixed: it won on fact checking, but on HotpotQA chain of thought alone was a little ahead, and the best result there came from combining the two.**
 25. **Let's stop and think: where could an act-only agent go wrong on the under-eighteen question?**
     ▸ pause card
 26. **Now let's run this loop in a real agent.**

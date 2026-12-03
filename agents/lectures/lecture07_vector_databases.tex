@@ -175,15 +175,15 @@ Post-filtering returns too few results; pre-filtering abandons the index. Only t
 \begin{tabular}{@{}l|l|l@{}}
 \textbf{Corpus} & \textbf{Index} & \textbf{Why} \\
 \hline
-$< 10^5$ & exact scan & milliseconds already; recall $1.0$ free \\[2pt]
-$10^5$--$10^7$ & HNSW & best recall per millisecond; memory fits \\[2pt]
-$> 10^7$, RAM-bound & IVFPQ & compression is the binding constraint \\[2pt]
+$< 33{,}000$ & exact scan & milliseconds already; recall $1.0$ free \\[2pt]
+$33{,}000$--$10^7$ & HNSW & best recall per millisecond; memory fits \\[2pt]
+$> 10^7$, RAM-bound & IVFPQ & compression shrinks what RAM must hold \\[2pt]
 $> 10^8$ & IVFPQ, sharded & no single node holds it \\
 \end{tabular}
 
 \vspace{0.7em}
 \begin{itemize}
-  \item \textbf{Read the table by what runs out first.} Below $10^5$ nothing is scarce. In the middle, time is scarce and memory is not. Past $10^7$, memory becomes scarce and PQ is the only lever that addresses it.
+  \item \textbf{Read the table by what runs out first.} Below $33{,}000$ nothing is scarce. In the middle, time is scarce and memory is not. Past $10^7$, memory becomes scarce and PQ is the only lever that addresses it.
   \pause
   \item Every row assumes you measured recall against exhaustive ground truth on a query sample. Without that number the choice is a preference, not a decision.
 \end{itemize}
@@ -195,15 +195,15 @@ $> 10^8$ & IVFPQ, sharded & no single node holds it \\
   \pause
   \item At $7{,}368$ articles, \textbf{that sentence is ``we scan exhaustively, so retrieval recall is $1.0$ and every point we lose is lost in chunking or embedding''}. That is a strong result, not an admission -- it isolates the two components that actually move your score.
   \pause
-  \item Where Part~0 does earn its place in the capstone: the \emph{filter} discussion. ``Search only the Labor Code'' is a real query shape, and getting it wrong by post-filtering silently returns too few articles.
+  \item Where Part~1 earns its place in the capstone: the \emph{filter} discussion. ``Search only the Labor Code'' is a real query shape, and post-filtering it silently returns too few articles.
   \pause
-  \item \textbf{Even sentence-level chunking will not force your hand.} $971{,}000$ words at roughly $20$ per sentence is about $50{,}000$ vectors -- still under $10^5$. The larger \texttt{lex.uz} variant in the project spec ($54{,}173$ article rows, $7.4\times$ this corpus) is where an index starts to earn its place.
+  \item \textbf{Sentence-level chunking crosses the line.} $971{,}000$ words at roughly $20$ per sentence is about $48{,}550$ vectors: about $15$\,ms per scan at $0.3\,\mu$s each (an estimate from the measured rate, not a measurement), above the $10$\,ms line. Whether that forces an index depends on your latency budget. The larger \texttt{lex.uz} variant ($54{,}173$ rows, $7.4\times$ this corpus) is about $16$\,ms by the same estimate.
 \end{itemize}
 \end{frame}
 
 \begin{frame}{Summary}
 \begin{itemize}
-  \item Exact search costs $O(ND)$ and is genuinely fine below about $10^5$ vectors. Know that number before reaching for an index.
+  \item Exact search costs $O(ND)$ and is genuinely fine below about $33{,}000$ vectors (a $10$\,ms scan). Know that number before reaching for an index.
   \pause
   \item \textbf{IVF} skips cells to save computation; \textbf{PQ} quantizes subspaces to save memory; \textbf{HNSW} walks a layered proximity graph in $O(\log N)$ hops. Each loses recall in a different, nameable way.
   \pause

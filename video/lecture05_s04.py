@@ -145,7 +145,7 @@ class S04Islands(LectureScene):
         with self.say("4.4") as (tr, t):
             self.play(Create(line), FadeIn(dots), FadeIn(vals), run_time=0.8)
             self.play(Create(arcs), FadeIn(steps), run_time=0.8)
-            self.cue(tr, t, {"en": "So no average", "uz": "Shuning uchun"})
+            self.cue(tr, t, {"en": "So almost no average", "uz": "Shuning uchun"})
             self.play(FadeIn(gap), FadeIn(none), run_time=0.6)
         self.clear_all()
 

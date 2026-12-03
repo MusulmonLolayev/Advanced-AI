@@ -197,7 +197,8 @@ def resolve(text, lang="en"):
 
 _LINES, HEADS = parse((HERE / "narration" / "agents_course.md").read_text(), single="en")
 NARRATION = {k: {lang: resolve(t, lang) for lang, t in v.items()} for k, v in _LINES.items()}
-assert len(HEADS) == 9 and "0.1" in NARRATION and "8.15" in NARRATION and "9.6" in NARRATION
+_cut = cuts("agents_course")      # tools/CUT_HOOKS.md: a cut line / section is gone from the narration on purpose
+assert len(HEADS) + len(_cut["sections"]) == 9 and ("0.1" in NARRATION or "0.1" in _cut["lines"]) and ("8.15" in NARRATION or "8.15" in _cut["lines"]) and ("9.6" in NARRATION or "9.6" in _cut["lines"])
 
 # The Korean track: narration/agents_course_ko.md, the same keys, translated from the approved English.
 KO_MD = HERE / "narration" / "agents_course_ko.md"

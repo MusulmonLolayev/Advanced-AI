@@ -30,7 +30,7 @@
   \pause
   \item Lecture 4 already produced the number for this. The covariance of temperature and iced coffees over $300$ trading days was $49.6$ -- positive, so they rise together.
   \pause
-  \item \textbf{But $49.6$ what?} Its units are $^\circ$C$\,\cdot\,$cups. Record the temperature in Fahrenheit and the same relationship reports $89.3$ instead. A number whose size depends on the units cannot say whether a relationship is \emph{strong}.
+  \item \textbf{But $49.6$ what?} Its units are $^\circ$C$\,\cdot\,$cups. Record the temperature in Fahrenheit and the same relationship reports $89.2$ instead. A number whose size depends on the units cannot say whether a relationship is \emph{strong}.
   \pause
   \item So we need the covariance rescaled into something comparable across quantities. That is the correlation.
 \end{itemize}
@@ -117,7 +117,7 @@ Minimising gives closed forms, not a search: $b = s_{xy}/s_x^2$ and $a = \bar{y}
 \begin{itemize}
   \item A \textbf{residual} is what the line missed by: $e_i = y_i - \hat{y}_i$. The red segments are the twelve largest.
   \pause
-  \item \textbf{Example:} one day reached $22.4^\circ$C and sold $28$ cups against a predicted $40.5$, so $e = 28 - 40.5 = -12.5$. Least squares forces the residuals to average exactly zero, so only their size matters: here $7.2$ cups.
+  \item \textbf{Example:} one day reached $25.0^\circ$C and sold $31.9$ cups against a predicted $44.4$, so $e = 31.9 - 44.4 = -12.5$. Least squares forces the residuals to average exactly zero, so only their size matters: here $7.2$ cups.
   \pause
   \item \textbf{The lower panel is the real test.} Residuals against temperature show no leftover pattern -- no curve, no fanning -- so a line was the right shape. An arc there would mean real structure was missed.
 \end{itemize}
@@ -189,7 +189,7 @@ $R^2$ -- the share of the outcome's variation the line accounts for: compare the
   \pause
   \item Those four share $r = 0.816$, so they also share $R^2 = 0.816^2 = 0.67$: each line appears to account for two-thirds of the variation. Only one of the four earns it.
   \pause
-  \item \textbf{What the residual plot would have caught.} Set~II's residuals trace a clean arc -- the wrong shape, exactly like the total-drinks slide. Sets~III and~IV have one point carrying the whole fit, which stands out as a single huge residual.
+  \item \textbf{What the residual plot would have caught.} Set~II's residuals trace a clean arc -- the wrong shape, exactly like the total-drinks slide. Set~III has one outlier that stands out as a single huge residual ($3.24$). In Set~IV one far point carries the whole fit and the line passes straight through it, so its residual is exactly $0$ and the residual plot stays silent -- only the scatter plot shows it.
   \pause
   \item \textbf{So the working rule is:} the slope, $r$ and $R^2$ are a summary, never a verdict. Plot the fit and plot the residuals before believing any of them.
 \end{itemize}

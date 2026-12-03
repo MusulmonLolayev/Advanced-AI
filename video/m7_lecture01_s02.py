@@ -49,7 +49,7 @@ class S02Tools(Scene7):
             self.play(GrowFromCenter(tbrace), FadeIn(tname), run_time=0.6)
         self.clear_all()
 
-        model = node(label("m7_model"), color=THINK).move_to(LEFT * 4.6 + UP * 1.0)
+        model = node(label("model"), color=THINK).move_to(LEFT * 4.6 + UP * 1.0)
         code = node(label("m7_our_code"), color=GOOD).move_to(RIGHT * 0.4 + UP * 1.0)
         tool = node(label("m7_tool"), color=GOOD).move_to(RIGHT * 4.8 + UP * 1.0)
         slip = mono(f"{FETCH}[{FACT['week'][0]}]", size=22, color=GOOD).next_to(model, DOWN, buff=0.4)
@@ -73,7 +73,7 @@ class S02Tools(Scene7):
             self.play(FadeIn(req), FadeIn(exe), run_time=0.5)
         self.clear_all()
 
-        card = pause([label("m7_pause_calc"), label("m7_pause_calc2")])
+        card = pause([label("m7l1_pause_calc"), label("m7l1_pause_calc2")])
         with self.say("2.16") as (tr, t):
             self.play(FadeIn(card), run_time=0.6)
         self.hands_on()

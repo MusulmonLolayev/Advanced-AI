@@ -9,7 +9,8 @@ from lecture_kit import LectureScene as _BaseScene
 N = json.loads((RAW / "l05_numbers.json").read_text())
 
 NARRATION, HEADS = narration(5)
-assert len(HEADS) == 10 and "0.0" in NARRATION and "5.8" in NARRATION and "10.11" in NARRATION
+_cut = cuts("lecture05")      # tools/CUT_HOOKS.md: a cut line / section is gone from the narration on purpose
+assert len(HEADS) + len(_cut["sections"]) == 10 and ("0.0" in NARRATION or "0.0" in _cut["lines"]) and ("5.8" in NARRATION or "5.8" in _cut["lines"]) and ("10.11" in NARRATION or "10.11" in _cut["lines"])
 
 PARTS = {0: label("part_0_the_central_limit_theorem"), 1: label("part_1_maximum_likelihood_estimation")}
 

@@ -102,7 +102,7 @@
   \pause
   \item \textbf{ReAct} (Yao et al., 2023) alternates a free-text \emph{thought}, an \emph{action}, and the \emph{observation} the tool returned -- each appended to the trace the model reads next turn. The thought is where ``that returned nothing useful, narrow the query'' can be recorded.
   \pause
-  \item Yao et al.\ report the interleaved loop beating both baselines on question answering (HotpotQA, FEVER) and on interactive tasks (ALFWorld, WebShop).
+  \item Yao et al.\ report ReAct beating act-only on HotpotQA and FEVER, and beating reasoning-only on FEVER ($60.9$ against $56.3$ accuracy). On HotpotQA chain of thought alone is a little ahead ($29.4$ against $27.4$ exact match); the combination of the two is best. On interactive tasks (ALFWorld, WebShop) it beats imitation and reinforcement-learning methods.
 \end{itemize}
 \end{frame}
 
@@ -199,7 +199,7 @@ If you paid only for new text & $2{,}700$ & $6{,}200$ & $11{,}200$ \\
   \pause
   \item An agent loop is the ideal case: turn $t$'s prompt \emph{begins with} turn $t-1$'s prompt, byte for byte. Only the newest $a$ tokens are unseen. Providers surface this as a discounted ``cached input'' rate -- for our baseline, \$0.003 against \$0.15 per million.
   \pause
-  \item For the $n = 10$ trajectory above: $5{,}700$ tokens are new and $28{,}800$ are a cache hit, so the same run costs \textbf{\$0.00094 instead of \$0.00517} -- $5.5\times$ cheaper, and across a 500-query evaluation \textbf{\$0.47 instead of \$2.59}.
+  \item For the $n = 10$ trajectory above: $5{,}700$ tokens are new and $28{,}800$ are a cache hit, so the same run costs \textbf{\$0.00094 instead of \$0.00518} -- $5.5\times$ cheaper, and across a 500-query evaluation \textbf{\$0.47 instead of \$2.59}.
   \pause
   \item \textbf{Mechanism, not magic:} Module 6, Lecture 4 covers the KV cache and paged attention properly. Here we only need the rule it implies.
 \end{itemize}
@@ -395,7 +395,7 @@ The same model, asked once with no loop, as a chatbot would be. Then we open the
   \pause
   \item Shinn, Cassano, Berman, Gopinath, Narasimhan \& Yao (2023). \textit{Reflexion: Language Agents with Verbal Reinforcement Learning.} NeurIPS. --- recovery as a design element.
   \pause
-  \item Schick, Dwivedi-Yu, Dess\`i, Raileanu, Lomeli, Zettlemoyer, Cancedda \& Scialom (2023). \textit{Toolformer: Language Models Can Teach Themselves to Use Tools.} NeurIPS. --- learning \emph{when} to call rather than being told.
+  \item Schick, Dwivedi-Yu, Dess\`i, Raileanu, Lomeli, Hambro, Zettlemoyer, Cancedda \& Scialom (2023). \textit{Toolformer: Language Models Can Teach Themselves to Use Tools.} NeurIPS. --- learning \emph{when} to call rather than being told.
   \pause
   \item \textbf{Next lecture:} how a model emits a call your code can actually execute -- JSON Schema, constrained decoding, and why hallucinated tool calls stop being possible.
 \end{itemize}

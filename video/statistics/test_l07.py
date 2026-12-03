@@ -241,5 +241,21 @@ class Sources(unittest.TestCase):
             self.assertTrue(row.rstrip().endswith(i), row)
 
 
+class SlideForwardReferences(unittest.TestCase):
+    """Audit 2026-11-12: "Where This Goes Next" must promise only what Lectures 8 and 10 contain."""
+    TEX = Path(__file__).resolve().parents[2] / "statistics" / "lectures"
+
+    def test_lecture7_outlook_matches_lectures_8_and_10(self):
+        l7 = (self.TEX / "lecture07_kl_mutual_info.tex").read_text()
+        l8 = "".join(p.read_text() for p in self.TEX.glob("lecture08_*.tex"))
+        l10 = "".join(p.read_text() for p in self.TEX.glob("lecture10_*.tex"))
+        self.assertNotIn("perplexity", l7)
+        self.assertNotIn("maximises", l7)
+        self.assertNotIn("maximum entropy", l8.lower())                    # Lecture 8 has no maximum-entropy material
+        self.assertIn("closed form", l8)                           # the KL between two members, from A
+        self.assertIn("calibrat", l10.lower())                     # Lecture 10 ends on calibration
+        self.assertNotIn("Instruction tuning and RLHF add", l7)    # only RLHF carries the KL penalty
+
+
 if __name__ == "__main__":
     unittest.main()

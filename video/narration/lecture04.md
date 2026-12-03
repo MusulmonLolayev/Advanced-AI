@@ -242,8 +242,8 @@ Format per line: **UZ** (your voice) · *EN* (English track) · ▸ visual.
 2a. **Buni oddiy misolda koʻrish mumkin. Bitta kubikning natijalari tekis: har bir son oltidan bir. Ikki kubik yigʻindisi allaqachon uchburchak, oʻrtadagi yetti eng koʻp chiqadi. Oʻnta kubik yigʻindisi esa qoʻngʻiroqqa juda oʻxshab qoladi.**
     *A simple example shows it. One die is flat: each face one sixth. The sum of two dice is already a triangle, with seven in the middle the commonest. The sum of ten dice looks very much like a bell.*
     ▸ three bar charts side by side: 1 die, 2 dice, 10 dice; a normal curve drawn over the last
-3. **Bu markaziy limit teoremasi, uni beshinchi maʼruzada isbotlaymiz. Hozircha natijasini olamiz: yigʻindi va oʻrtachalar shu shaklga intiladi.**
-   *That is the Central Limit Theorem, and we prove it in Lecture 5. For now we take its consequence: sums and averages drift toward this shape.*
+3. **Bu markaziy limit teoremasi boʻlib, beshinchi maʼruzada uni aniq ifodalaymiz va qanday ishlashini koʻramiz. Hozircha natijasini olamiz: yigʻindi va oʻrtachalar shu shaklga intiladi.**
+   *That is the Central Limit Theorem, and Lecture 5 states it precisely and shows it at work. For now we take its consequence: sums and averages drift toward this shape.*
 4. **Normal taqsimotning ikki parametri bor: mu egri chiziqni yonga suradi, sigma uni choʻzadi. Novvoyxonadagi kruassanlar uchun mu oltmish gramm, sigma ikki gramm.**
    *The normal distribution has two parameters: mu slides the curve sideways, sigma stretches it. For the bakery's croissants, mu is sixty grams and sigma two grams.*
    ▸ the bell curve over grams; μ and σ marked

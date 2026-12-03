@@ -181,7 +181,7 @@ $P(\ge 1$ false alarm$)$ & $0.05$ & $0.40$ & $0.64$ & $0.92$ \\
   \pause
   \item \textbf{Repeat this one:} \emph{a model that is $90\%$ confident should be right $90\%$ of the time.} Modern networks routinely are not: they are accurate and badly overconfident at once, which is the red curve.
   \pause
-  \item Fixing it does not require retraining. \textbf{Temperature scaling} divides the scores by a single number chosen on validation data, which flattens or sharpens the whole curve until it sits on the diagonal (Module 2).
+  \item Fixing it does not require retraining. \textbf{Temperature scaling} divides the scores by a single number chosen on validation data, which flattens or sharpens the whole curve until it sits on the diagonal.
   \pause
   \item \textbf{Where it bites:} any system that acts on a confidence threshold. An overconfident model never escalates, because it is never in doubt.
 \end{itemize}

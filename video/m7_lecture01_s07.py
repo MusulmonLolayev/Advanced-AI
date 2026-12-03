@@ -96,7 +96,7 @@ class S07Cache(Scene7):
             self.play(LaggedStart(*[c.animate.set_fill(RLORANGE) for c in cells], lag_ratio=0.08), FadeIn(lost), run_time=1.0)
         self.clear_all()
 
-        card = pause([label("m7_pause_date")])
+        card = pause([label("m7l1_pause_date")])
         with self.say("7.60") as (tr, t):
             self.play(FadeIn(card), run_time=0.6)
         self.hands_on()

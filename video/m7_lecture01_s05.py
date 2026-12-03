@@ -111,7 +111,7 @@ class S05NoTools(Scene7):
         with self.say("5.43") as (tr, t):
             self.play(FadeIn(txt(label("m7_read_not_remember"), size=40, weight=BOLD, color=HILITE)), run_time=0.7)
         self.clear_all()
-        card = pause([label("m7_pause_claims")])
+        card = pause([label("m7l1_pause_claims")])
         with self.say("5.44") as (tr, t):
             self.play(FadeIn(card), run_time=0.6)
         self.hands_on()

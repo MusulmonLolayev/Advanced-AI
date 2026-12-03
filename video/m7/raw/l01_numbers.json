@@ -9,7 +9,7 @@
  "fresh_10": 5700,
  "cached_10": 28800,
  "cost_cached_10": 0.00094,
- "cost_full_10": 0.00517,
+ "cost_full_10": 0.00518,
  "cache_ratio": 5.5,
  "eval_cached": 0.47,
  "eval_full": 2.59,
@@ -23,5 +23,19 @@
  "p_good_k_long": 0.599,
  "p_lever_k_long": 0.35,
  "p_lever_k_short": 0.59,
- "p_99_k_20": 0.818
+ "p_99_k_20": 0.818,
+ "react_table": {
+  "CoT": [
+   29.4,
+   56.3
+  ],
+  "Act": [
+   25.7,
+   58.9
+  ],
+  "ReAct": [
+   27.4,
+   60.9
+  ]
+ }
 }

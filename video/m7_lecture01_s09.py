@@ -121,7 +121,7 @@ class S09Breaks(Scene7):
                 self.play(FadeIn(proof), run_time=0.5)
             self.clear_all()
 
-        card = pause([label("m7_pause_repeat")])
+        card = pause([label("m7l1_pause_repeat")])
         with self.say("9.75") as (tr, t):
             self.play(FadeIn(card), run_time=0.6)
         self.hands_on()

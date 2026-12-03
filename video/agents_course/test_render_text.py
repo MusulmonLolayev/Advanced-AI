@@ -84,7 +84,7 @@ class Placeholders(unittest.TestCase):
         self.assertIn("on ten tasks, three trials each", s)
         self.assertIn("Pass to the one was zero point seven seven", s)
         self.assertIn("fell to zero point six at two trials, and zero point five at three", s)
-        self.assertIn("The whole run cost twenty-six cents.", s)
+        self.assertIn("The agent and customer calls cost twenty-six cents.", s)
         self.assertNotIn("dollars", s)
 
 

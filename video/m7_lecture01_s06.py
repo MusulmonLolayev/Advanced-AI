@@ -104,7 +104,7 @@ class S06Cost(Scene7):
             self.play(FadeIn(key_new), LaggedStart(*[GrowFromEdge(x, DOWN) for x in thin], lag_ratio=0.3), run_time=1.0)
         self.clear_all()
 
-        card = pause([label("m7_pause_five")])
+        card = pause([label("m7l1_pause_five")])
         with self.say("6.52") as (tr, t):
             self.play(FadeIn(card), run_time=0.6)
         self.hands_on()

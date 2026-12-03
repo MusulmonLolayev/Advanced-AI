@@ -17,7 +17,7 @@ roulette's −1/37 as 18 against 19, the casino's side of a million dollars, and
 z-score); the mean of 0/1 answers is a share; the Bernoulli formulas derived; the orders of the yeses on three
 customers; the binomial as a sum of Bernoullis; two cups make a Bernoulli, one cup's count is a binomial; lambda scales
 with the window; "four on average" is not "usually four"; the Dirichlet's mean (same mean, different spread, like the
-raffles); the Dirichlet update as Lecture 2's Bayesian inference. New numbers: `capture_l03.py` (`draft2()`), tested
+raffles); the Dirichlet update as Lecture 2's prior-to-posterior update (Bayesian inference proper is Lecture 6). New numbers: `capture_l03.py` (`draft2()`), tested
 in `test_l03.py` (`Draft2AddedLines`).
 
 **Rules applied:** berilganlar (data) / belgilanganlar (labels); "we", never "you" (only *Videoni toʻxtating*);
@@ -398,11 +398,11 @@ Format per line: **UZ** (your voice) · *EN* (English track) · ▸ visual.
    ▸ (0.8, 2, 1.2) ÷ 4 and (8, 20, 12) ÷ 40 both → (0.2, 0.5, 0.3)
 6. **Yangilash — bu sanash: yana uchta oʻrta stakan buyurtma qilinsa, alfaning oʻrtadagi soniga uch qoʻshamiz.**
    *Updating is counting: if three more medium cups are ordered, we add three to alpha's middle entry.*
-6a. **Bu ikkinchi maʼruzadagi Bayes xulosasining oʻzi: alfa — aprior ehtimollik, yangi buyurtmalar — dalil, yangilangan alfa esa aposterior ehtimollik.**
-   *This is the Bayesian inference of Lecture 2: alpha is the prior, the new orders are the evidence, and the updated alpha is the posterior.*
+6a. **Bu ikkinchi maʼruzadagi yangilashning oʻzi, yaʼni amalda ishlayotgan Bayes teoremasi: alfa — aprior ehtimollik, yangi buyurtmalar — dalil, yangilangan alfa esa aposterior ehtimollik. Oltinchi maʼruzada uni Bayes xulosasi sifatida batafsil oʻrganamiz.**
+   *This is the update of Lecture 2, Bayes' theorem at work: alpha is the prior, the new orders are the evidence, and the updated alpha is the posterior. Lecture 6 develops it as Bayesian inference.*
    ▸ three labels over the update: aprior → dalil → aposterior
-7. **Sunʼiy intellektda softmaks ulushlarni beradi, lekin qanchalik ishonchli ekanini aytmaydi. Alfani bashorat qiladigan tarmoq esa «buni deyarli koʻrmaganman» deya oladi. Bu uchinchi moduldagi mavzular modeli va beshinchi moduldagi AlphaZero yurish ehtimollari ortidagi gʻoya.**
-   *In AI, a softmax gives shares with no sense of how sure it is. A network that predicts alpha instead can say "I have barely seen this". That is the idea behind topic models in Module 3 and AlphaZero's move priors in Module 5.*
+7. **Sunʼiy intellektda softmaks ulushlarni beradi, lekin qanchalik ishonchli ekanini aytmaydi. Alfani bashorat qiladigan tarmoq esa «buni deyarli koʻrmaganman» deya oladi. Dirixle taqsimoti uchinchi moduldagi mavzular modelida ham, beshinchi moduldagi AlphaZero ildizdagi yurish ehtimollariga qoʻshadigan shovqinda ham uchraydi.**
+   *In AI, a softmax gives shares with no sense of how sure it is. A network that predicts alpha instead can say "I have barely seen this". The Dirichlet also appears in topic models in Module 3 and in the noise AlphaZero adds to its root move priors in Module 5.*
 8. ⏸ **Keling, oʻzimiz sinab koʻraylik. Videoni toʻxtating. Alfa nol butun oʻndan sakkiz, ikki, bir butun oʻndan ikki edi. Yana uchta oʻrta stakan buyurtma qilindi. Yangi alfa qanday?**
    *Let's try it ourselves. Pause the video. Alpha was zero point eight, two, one point two. Three more medium cups were ordered. What is the new alpha?*
 9. **Nol butun oʻndan sakkiz, besh, bir butun oʻndan ikki. Oʻrta stakanning kutilayotgan ulushi nol butun oʻndan beshdan taxminan nol butun yuzdan yetmish birga koʻtariladi.**

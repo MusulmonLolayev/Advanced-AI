@@ -122,7 +122,7 @@ the closing.
 10. **Here is what happened. The customer quoted the bottle's product number, and the model put it where the item number belongs: valid JSON, wrong ID. Our check listed the order's real items, and the call was right on try number {{agents_course/raw/s2_structured.json: tries}}.**
     ▸ the captured tries from `raw/s2_structured.json`: the first request and its error, then the accepted request
 11. **The failure mode is a lazy error message. When our error only said "use item ID, not product ID", without listing the valid IDs, the model failed {{agents_course/raw/s2_structured_unhelpful.json: tries}} times in a row. An error message is a prompt. Make it actionable.**
-    ▸ the captured tries from `raw/s2_structured_unhelpful.json`: the same wrong ID three times
+    ▸ the captured tries from `raw/s2_structured_unhelpful.json`: the wrong ID, a text reply instead of a call, the wrong ID again
 12. **Recap: schemas turn prose into calls we can dispatch, enums and patterns close the gaps, and constraints fix the shape but never the truth: tau-two-bench's own cancel tool still refuses an order that is no longer pending. Our code checks the facts, and its errors say how to fix them.**
     ▸ four bullets; τ²-bench's reply "Non-pending order cannot be cancelled"
 
@@ -265,8 +265,8 @@ the closing.
 ### Section 8 — Evaluation and safety
 1. **The last section asks whether any of this works, and a demo proves nothing. A demo is one run, chosen because it worked. At ninety-five percent per step, a ten-step agent looks flawless about three times in five, and fails the other two.**
    ▸ ten runs, six green and four red; 0.95¹⁰ = 0.599
-2. **So how does tau-two-bench grade a conversation? Not by how polite it sounded. It compares the final database with the state a correct solution would leave, and checks the agent said what it had to.**
-   ▸ the final database hash against the target hash; plus the required messages
+2. **So how does tau-two-bench grade a conversation? Not by how polite it sounded. It compares the final database with the state a correct solution would leave and, on some tasks, has a model judge whether the agent said what it had to.**
+   ▸ the final database hash against the target hash; plus, on some tasks, assertions about what the agent said, judged by a model
 3. **That grades outcomes, not scripts: any path to the right database passes, and a correct refusal that changes nothing gets full marks.**
    ▸ two different trajectories reaching the same database state; a refusal with an unchanged database
 4. **Here is one real retail task from our run, task {{agents_course/raw/tau2_retail_trajectory.json: task_id}}: {{agents_course/raw/tau2_retail_trajectory.json: turns}} messages and {{agents_course/raw/tau2_retail_trajectory.json: tool_calls}} tool calls between the simulated customer, our agent and the store, and a reward of {{agents_course/raw/tau2_retail_trajectory.json: reward}}.**
@@ -279,7 +279,7 @@ the closing.
    ▸ pause card: 3 of 4 trials passed
 8. **Pass to the one is zero point seven five. Pass to the two is zero point five. Pass to the four is zero: we cannot rely on it every time.**
    ▸ pass^k = C(3, k) / C(4, k): 0.75, 0.5, 0.25, 0
-9. **We ran the retail domain on {{agents_course/raw/tau2_retail.json: n_tasks}} tasks, {{agents_course/raw/tau2_retail.json: n_trials}} trials each, with DeepSeek playing both our agent and the customer. Pass to the one was {{agents_course/raw/tau2_retail.json: pass_1}}, and pass to the k fell to {{agents_course/raw/tau2_retail.json: pass_hat_k}}. The whole run cost {{agents_course/raw/tau2_retail.json: cost_usd}} dollars.**
+9. **We ran the retail domain on {{agents_course/raw/tau2_retail.json: n_tasks}} tasks, {{agents_course/raw/tau2_retail.json: n_trials}} trials each, with DeepSeek playing both our agent and the customer. Pass to the one was {{agents_course/raw/tau2_retail.json: pass_1}}, and pass to the k fell to {{agents_course/raw/tau2_retail.json: pass_hat_k}}. The agent and customer calls cost {{agents_course/raw/tau2_retail.json: cost_usd}} dollars.**
    ▸ the captured pass^k curve and cost from `raw/tau2_retail.json`
 10. **One honest caveat: the benchmark normally uses another model as a judge for some checks, and we switched that judge to DeepSeek. So these are our numbers, not leaderboard numbers.**
     ▸ the `note` field of `raw/tau2_retail.json`

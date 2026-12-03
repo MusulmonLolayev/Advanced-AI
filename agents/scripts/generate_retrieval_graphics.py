@@ -9,8 +9,10 @@ architecture diagrams are schematic and live as inline TikZ in the .tex files.
 """
 
 from pathlib import Path
+import json
 import math
 import re
+import sys
 import unicodedata
 
 import numpy as np
@@ -19,6 +21,8 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 BASE_DIR = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(BASE_DIR / "class_agent"))
+import corpus as labor_code            # the class agent's Labor Code: the BM25 sample is five REAL articles of it
 OUT_DIR = BASE_DIR / "figures" / "retrieval"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -79,29 +83,21 @@ def bm25_score(query, doc_tokens, corpus_tokens, k1=K1_DEFAULT, b=B_DEFAULT):
     return total
 
 
-# A tiny stand-in corpus of statute-style provisions. Jurisdiction-neutral
-# English, matching how the lectures are written; the running Labor Code
-# article is the first entry.
-CORPUS = {
-    "Art. 182": ("Normal working time may not exceed forty hours per week. "
-                 "The employer establishes the working time schedule."),
-    "Art. 183": ("Reduced working time is established for certain categories "
-                 "of employees without reduction of pay."),
-    "Art. 220": ("The employer shall pay wages at least twice a month on the "
-                 "days established by the employment contract."),
-    "Art. 241": ("Annual basic leave of not less than fifteen working days is "
-                 "granted to every employee."),
-    "Art. 99":  ("An employment contract is concluded in writing and signed by "
-                 "both parties."),
-}
+# The BM25 sample of the slides: five real Labor Code articles (title and text, as the class agent indexes them), ranked for the
+# query of the recorded run (the first search of agents/class_agent/traces/q1_week.json). The first two are the working-time
+# articles; the other three share no query term with them.
+SAMPLE_IDS = ["182", "183", "77", "105", "109"]
+CORPUS = {f"Art. {i}": labor_code.ARTICLES[i]["title"] + ". " + labor_code.ARTICLES[i]["text"] for i in SAMPLE_IDS}
+_first = json.loads((BASE_DIR / "class_agent" / "traces" / "q1_week.json").read_text())["trace"][0]["model"]
+Q_RANK = re.search(r"search\[(.*)\]", _first).group(1)        # "ish vaqtining normal davomiyligi"
+Q_PARA = "haftalik chegara"                                    # "weekly limit": the same meaning, no word of the sample
 CORPUS_TOKENS = {k: tokenize(v) for k, v in CORPUS.items()}
 _tok_list = list(CORPUS_TOKENS.values())
 
 print("BM25 worked example -- corpus of", len(CORPUS), "provisions")
 print(f"  avgdl = {sum(len(d) for d in _tok_list) / len(_tok_list):.1f} tokens")
 
-for q in ("working time hours per week",
-          "how long is the standard workweek"):
+for q in (Q_RANK, Q_PARA):
     scores = {k: bm25_score(q, t, _tok_list) for k, t in CORPUS_TOKENS.items()}
     ranked = sorted(scores.items(), key=lambda kv: -kv[1])
     print(f"\n  query: {q!r}")
@@ -110,7 +106,7 @@ for q in ("working time hours per week",
 
 # The IDF values that make the ranking work, for quoting on the slide.
 print("\n  IDF over this corpus (n_docs = 5):")
-for term in ("working", "time", "week", "hours", "employer", "employee"):
+for term in tokenize(Q_RANK):
     n_q = sum(1 for d in _tok_list if term in d)
     print(f"    {term:9s} in {n_q}/5 docs -> idf = {bm25_idf(5, n_q):.3f}")
 
@@ -187,8 +183,8 @@ def bm25_content(query, doc_tokens):
 
 
 arts = list(CORPUS_TOKENS)
-q_kw = "working time hours week"
-q_par = "how long is the standard workweek"
+q_kw = Q_RANK
+q_par = Q_PARA
 kw_scores = [bm25_content(q_kw, CORPUS_TOKENS[a]) for a in arts]
 par_scores = [bm25_content(q_par, CORPUS_TOKENS[a]) for a in arts]
 print(f"  keyword    {q_kw!r}")
@@ -212,9 +208,9 @@ for ax, scores, title in (
     ax.set_xlabel("article", fontsize=9)
     ax.tick_params(labelsize=9)
     ax.grid(True, axis="y", linestyle=":", alpha=0.4)
-    ax.set_ylim(0, 5.4)
+    ax.set_ylim(0, 1.2 * max(kw_scores))
 axes[0].set_ylabel("BM25 score", fontsize=10)
-axes[0].annotate("4.53", xy=(0, kw_scores[0]), xytext=(0, 3),
+axes[0].annotate(f"{kw_scores[0]:.2f}", xy=(0, kw_scores[0]), xytext=(0, 3),
                  textcoords="offset points", ha="center", fontsize=9,
                  color=RLGREEN)
 axes[1].annotate("every article scores 0", xy=(2, 0.45), fontsize=9,

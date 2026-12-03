@@ -1,0 +1,243 @@
+{
+ "fixed_part": 1200,
+ "step": 500,
+ "billed_10": 34500,
+ "billed_20": 119000,
+ "ratio_20_10": 3.4,
+ "cents_new": 15.0,
+ "cents_cached": 0.3,
+ "price_ratio": 50,
+ "window": 32000,
+ "a_uncapped": 3000,
+ "a_capped": 500,
+ "a_pause": 1000,
+ "articles_per_observation": 5,
+ "room": 30800,
+ "bars": [
+  {
+   "turn": 1,
+   "sent": 1200,
+   "percent": 3.75
+  },
+  {
+   "turn": 5,
+   "sent": 13200,
+   "percent": 41.25
+  },
+  {
+   "turn": 11,
+   "sent": 31200,
+   "percent": 97.5
+  }
+ ],
+ "fits_uncapped": 11,
+ "fits_capped": 62,
+ "fits_pause": 31,
+ "quot_uncapped": 10.267,
+ "quot_capped": 61.6,
+ "quot_pause": 30.8,
+ "last_sent_uncapped": 31200,
+ "next_sent_uncapped": 34200,
+ "gain": 5.6,
+ "turn": 11,
+ "turn_send": 6200,
+ "turn_cached": 5700,
+ "turn_new": 500,
+ "cost_normal": 9.21e-05,
+ "history": 4500,
+ "summary": 600,
+ "after_rewrite": 1800,
+ "rewrite_cached": 1200,
+ "rewrite_new": 1100,
+ "rewrite_send": 2300,
+ "cost_rewrite": 0.0001686,
+ "micro_normal": 92,
+ "micro_rewrite": 169,
+ "rewrite_ratio": 1.8,
+ "kept_percent": 13,
+ "history_at_turn_10": 4500,
+ "cost_normal_6dp": 9.2e-05,
+ "cost_rewrite_6dp": 0.000169,
+ "curves": [
+  {
+   "passages": 10,
+   "base": 0.76,
+   "depth": 0.18,
+   "u": [
+    0.0,
+    0.1111,
+    0.2222,
+    0.3333,
+    0.4444,
+    0.5556,
+    0.6667,
+    0.7778,
+    0.8889,
+    1.0
+   ],
+   "acc": [
+    0.76,
+    0.6984,
+    0.6443,
+    0.6041,
+    0.5827,
+    0.5827,
+    0.6041,
+    0.6443,
+    0.6984,
+    0.76
+   ],
+   "ends": 0.76,
+   "middle": 0.58,
+   "drop": 0.18
+  },
+  {
+   "passages": 20,
+   "base": 0.7,
+   "depth": 0.3,
+   "u": [
+    0.0,
+    0.0526,
+    0.1053,
+    0.1579,
+    0.2105,
+    0.2632,
+    0.3158,
+    0.3684,
+    0.4211,
+    0.4737,
+    0.5263,
+    0.5789,
+    0.6316,
+    0.6842,
+    0.7368,
+    0.7895,
+    0.8421,
+    0.8947,
+    0.9474,
+    1.0
+   ],
+   "acc": [
+    0.7,
+    0.6506,
+    0.6026,
+    0.5572,
+    0.5157,
+    0.4793,
+    0.4489,
+    0.4253,
+    0.4092,
+    0.401,
+    0.401,
+    0.4092,
+    0.4253,
+    0.4489,
+    0.4793,
+    0.5157,
+    0.5572,
+    0.6026,
+    0.6506,
+    0.7
+   ],
+   "ends": 0.7,
+   "middle": 0.4,
+   "drop": 0.3
+  }
+ ],
+ "older_observations": 6,
+ "project_articles": 7368,
+ "project_words": 971000,
+ "articles": 581,
+ "q1_steps": 3,
+ "q1_cited": [
+  "182"
+ ],
+ "q1_fetched": [
+  "182"
+ ],
+ "q1_hours": [
+  "40"
+ ],
+ "art_182_forty": true,
+ "q2_cited_no_tools": [
+  "182",
+  "183"
+ ],
+ "q2_cited_with_tools": [
+  "182",
+  "415"
+ ],
+ "entry": {
+  "cited": [
+   "182"
+  ],
+  "answered": true
+ },
+ "kv": [
+  [
+   "preferred_language",
+   "uz"
+  ],
+  [
+   "jurisdiction",
+   "UZ"
+  ]
+ ],
+ "sub_questions": 4,
+ "liu_year": 2023,
+ "packer_year": 2023,
+ "sprint": 3,
+ "uk": {
+  "articles": 118,
+  "law_titles": [
+   "The Working Time Regulations 1998",
+   "National Minimum Wage Act 1998"
+  ],
+  "q1_steps": 5,
+  "q1_blank_turns": 1,
+  "q1_cited": [
+   "WTR 4",
+   "WTR 5A"
+  ],
+  "q1_fetched": [
+   "WTR 4",
+   "WTR 5A"
+  ],
+  "q1_hours": [
+   "48",
+   "8",
+   "40"
+  ],
+  "wtr4_48": true,
+  "q2_cited_no_tools": [
+   "WTR 2",
+   "WTR 4",
+   "WTR 5",
+   "WTR 5A"
+  ],
+  "q2_cited_with_tools": [
+   "WTR 2",
+   "WTR 4",
+   "WTR 5A"
+  ],
+  "q2_no_tools_marks_wtr5": true,
+  "wtr5_1_repealed": true,
+  "entry": {
+   "cited": [
+    "WTR 4",
+    "WTR 5A"
+   ],
+   "answered": true
+  },
+  "kv": [
+   [
+    "preferred_language",
+    "en"
+   ],
+   [
+    "jurisdiction",
+    "GB"
+   ]
+  ]
+ }
+}

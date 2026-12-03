@@ -1,0 +1,270 @@
+{
+ "d": 1024,
+ "sizes": [
+  7368,
+  100000,
+  1000000
+ ],
+ "ms": [
+  2,
+  30,
+  300
+ ],
+ "budget_ms": 10,
+ "us_per_vector": [
+  0.271,
+  0.3,
+  0.3
+ ],
+ "rate_us": 0.3,
+ "budget_n": 33000.0,
+ "wall_ratio": 10,
+ "time_ratio": 10,
+ "flops_per_query": [
+  7544832,
+  102400000,
+  1024000000
+ ],
+ "project_bytes": 30179328,
+ "project_mb": 30.2,
+ "hnsw_ms": 0.3,
+ "saved_ms": 1.7,
+ "scan_limit": 33000,
+ "headroom_project": 4.5,
+ "agent": {
+  "uz": {
+   "articles": 581,
+   "bytes": 2379776,
+   "megabytes": 2.4,
+   "week_id": "182",
+   "week_position": 181,
+   "week_title": "Ish vaqtining normal davomiyligi",
+   "group_kind": "chapter",
+   "group_name": "13-bob. Ish vaqti",
+   "group_count": 20,
+   "group_share": 0.0344,
+   "survivors_of_ten": 0.34,
+   "overfetch_for_ten": 290,
+   "headroom": 57
+  },
+  "uk": {
+   "articles": 118,
+   "bytes": 483328,
+   "megabytes": 0.5,
+   "week_id": "WTR 4",
+   "week_position": 3,
+   "week_title": "Maximum weekly working time",
+   "group_kind": "part",
+   "group_name": "PART II RIGHTS AND OBLIGATIONS CONCERNING WORKING TIME",
+   "group_count": 26,
+   "group_share": 0.2203,
+   "survivors_of_ten": 2.2,
+   "overfetch_for_ten": 45,
+   "headroom": 280,
+   "law_count": 64,
+   "law_share": 0.5424,
+   "laws": [
+    "NMWA",
+    "WTR"
+   ]
+  }
+ },
+ "k": 10,
+ "recall_example": 0.9,
+ "found_of_k": 9,
+ "ivf": {
+  "n": 1000000,
+  "nlist": 1000,
+  "per_cell": 1000,
+  "nprobe": 8,
+  "cost": 9000,
+  "saving": 111.1,
+  "nprobe_pause": 16,
+  "cost_pause": 17000,
+  "saving_rounded": 110.0,
+  "saving_pause": 59
+ },
+ "pq": {
+  "m": 64,
+  "sub_dims": 16,
+  "k_sub": 256,
+  "bytes_full": 4096,
+  "bytes_code": 64,
+  "reduction": 64,
+  "gb_full": 4096,
+  "gb_code": 64,
+  "codebook_bytes": 1048576,
+  "table_entries": 16384,
+  "table_bytes": 65536,
+  "lookups": 64
+ },
+ "exp": {
+  "ivf": [
+   {
+    "nprobe": 1,
+    "recall": 0.248,
+    "scanned": 0.0064
+   },
+   {
+    "nprobe": 2,
+    "recall": 0.434,
+    "scanned": 0.0134
+   },
+   {
+    "nprobe": 4,
+    "recall": 0.654,
+    "scanned": 0.0272
+   },
+   {
+    "nprobe": 8,
+    "recall": 0.832,
+    "scanned": 0.056
+   },
+   {
+    "nprobe": 16,
+    "recall": 0.936,
+    "scanned": 0.1125
+   },
+   {
+    "nprobe": 32,
+    "recall": 0.986,
+    "scanned": 0.2268
+   },
+   {
+    "nprobe": 64,
+    "recall": 1.0,
+    "scanned": 0.4567
+   }
+  ],
+  "pq": [
+   {
+    "shortlist": 10,
+    "recall": 0.233,
+    "reranked": 0.0005
+   },
+   {
+    "shortlist": 50,
+    "recall": 0.537,
+    "reranked": 0.0025
+   },
+   {
+    "shortlist": 100,
+    "recall": 0.704,
+    "reranked": 0.005
+   },
+   {
+    "shortlist": 200,
+    "recall": 0.836,
+    "reranked": 0.01
+   },
+   {
+    "shortlist": 500,
+    "recall": 0.95,
+    "reranked": 0.025
+   },
+   {
+    "shortlist": 1000,
+    "recall": 0.987,
+    "reranked": 0.05
+   }
+  ],
+  "compression": 32,
+  "bytes_per_vector": 16,
+  "setup": {
+   "n": 20000,
+   "queries": 300,
+   "k": 10,
+   "nlist": 141,
+   "m_sub": 16
+  }
+ },
+ "hnsw": {
+  "M": 16,
+  "n": 1000000,
+  "mL": 0.3607,
+  "layers_exact": 4.98,
+  "sizes": [
+   1000000,
+   62500,
+   3906,
+   244,
+   15
+  ],
+  "layer1": 62500,
+  "links_per_node": 33.07,
+  "link_bytes": 4,
+  "bytes_per_node": 132,
+  "graph_gb": 0.13,
+  "vectors_gb": 4.1,
+  "overhead_pct": 3,
+  "simulated": [
+   1000000,
+   62912,
+   3873,
+   253,
+   19,
+   1
+  ],
+  "guo_year": 2020,
+  "malkov_year": 2018,
+  "faiss_year": 2019
+ },
+ "filter": {
+  "share": 0.05,
+  "k": 10,
+  "survivors": 0.5,
+  "overfetch": 200,
+  "overfetched_survivors": 10.0,
+  "project_matching": 368,
+  "billion_matching": 50000000,
+  "pause_share": 0.01,
+  "pause_survivors": 0.1,
+  "pause_overfetch": 1000,
+  "narrow_overfetched": 2.0
+ },
+ "table": [
+  {
+   "low": 0,
+   "high": 33000,
+   "index": "exact scan"
+  },
+  {
+   "low": 33000,
+   "high": 10000000,
+   "index": "HNSW"
+  },
+  {
+   "low": 10000000,
+   "high": 100000000,
+   "index": "IVFPQ"
+  },
+  {
+   "low": 100000000,
+   "high": null,
+   "index": "IVFPQ, sharded"
+  }
+ ],
+ "pause_corpora": [
+  {
+   "n": 20000,
+   "index": "exact scan"
+  },
+  {
+   "n": 2000000,
+   "index": "HNSW"
+  },
+  {
+   "n": 200000000,
+   "index": "IVFPQ, sharded"
+  }
+ ],
+ "sprint": 2,
+ "sentences": 48550,
+ "sentences_ms": 15,
+ "lex_uz_ms": 16,
+ "project_words": 971000,
+ "words_per_sentence": 20,
+ "lex_uz_rows": 54173,
+ "lex_uz_ratio": 7.4,
+ "project_articles": 7368
+}

@@ -163,11 +163,16 @@ class Section8Gaussian(unittest.TestCase):
         self.assertEqual(round(V["sum_x"], 1), 1195.1)
         self.assertEqual(round(V["sum_x2"], 1), 35770.6)
 
-    def test_slide_sums_are_rebuilt_from_rounded_estimates(self):
-        # the slide's 1195.2 and 35777.1: noted in the narration header as a slide discrepancy
-        self.assertEqual(round(40 * 29.88, 1), 1195.2)
-        self.assertEqual(round(40 * (29.88 ** 2 + 1.27 ** 2), 1), 35777.1)
-        self.assertGreater(abs(V["sum_x2"] - 35777.1), 6)
+    def test_slide_sums_match_the_data(self):
+        # statistics/lectures/lecture08_sufficient_statistics.tex now quotes 1195.1 and 35770.6;
+        # it used 1195.2 and 35777.1 (40 * 29.88, 40 * (29.88^2 + 1.27^2), rebuilt from rounded estimates)
+        self.assertEqual((round(V["sum_x"], 1), round(V["sum_x2"], 1)), (1195.1, 35770.6))
+        self.assertGreater(abs(40 * (29.88 ** 2 + 1.27 ** 2) - V["sum_x2"]), 6)
+
+    def test_slide_text_quotes_the_computed_sums(self):
+        tex = (Path(__file__).resolve().parents[2] / "statistics" / "lectures" / "lecture08_sufficient_statistics.tex").read_text()
+        self.assertIn(f"Here that is ${V['sum_x']:.1f}$ and ${V['sum_x2']:.1f}$.", tex)
+        self.assertNotIn("35777", tex)
 
     def test_variance_from_sums(self):
         self.assertEqual(round(V["mean_sq"], 2), 894.26)

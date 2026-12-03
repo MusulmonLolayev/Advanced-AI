@@ -25,3 +25,9 @@ for _n in range(10):
         _cls.__module__ = __name__
         globals()[_s] = _cls
         SCENES.append(_s)
+
+# tools/CUT_HOOKS.md (H3): the scenes of a cut section are left out
+from lecture_kit import cuts, without_cut_sections
+if cuts("agents_course")["sections"]:
+    _keep = {c.__name__ for c in without_cut_sections("agents_course", [globals()[_s] for _s in SCENES])}
+    SCENES = [_s for _s in SCENES if _s in _keep]

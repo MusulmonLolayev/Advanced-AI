@@ -16,7 +16,7 @@ def rrf(rankings, k=60):
 def answer(question, bm25, dense, rerank, llm, top=5):
     candidates = rrf([bm25.search(question, 50),     # wide and cheap
                       dense.search(question, 50)])
-    passages = rerank(question, candidates[:30])[:top]  # narrow, exact
+    passages = rerank(question, candidates[:50])[:top]  # narrow, exact
     context = "\n\n".join(f"[{p.id}] {p.text}" for p in passages)
     return llm(f"Answer only from these passages and cite their [ids]. "
                f"If they do not contain the answer, say so.\n\n"

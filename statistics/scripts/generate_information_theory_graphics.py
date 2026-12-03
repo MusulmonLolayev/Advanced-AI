@@ -307,7 +307,7 @@ print("\nExtra values quoted in the slide text:")
 q_uniform = np.full(4, 0.25)
 q_sunny = np.array([0.90, 0.05, 0.04, 0.01])
 print(f"  KL(p ‖ uniform)   = {kl_bits(P_WEATHER, q_uniform):.4f} bits")
-print(f"  KL(uniform ‖ p)   = {kl_bits(q_uniform, P_WEATHER):.4f} bits  (asymmetric)")
+print(f"  KL(uniform ‖ p)   = {kl_bits(q_uniform, P_WEATHER):.4f} bits  (equal here: this pair happens to be symmetric)")
 print(f"  KL(p ‖ sunny-ish) = {kl_bits(P_WEATHER, q_sunny):.4f} bits")
 print(f"  KL(sunny-ish ‖ p) = {kl_bits(q_sunny, P_WEATHER):.4f} bits")
 print(f"  waste vs uniform over 360 days: "

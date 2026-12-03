@@ -14,7 +14,8 @@ V1 = json.loads((RAW / "v01_numbers.json").read_text())
 SAL = np.sort(np.loadtxt(RAW / "v01_salaries.txt"))
 
 NARRATION, HEADS = narration(1)
-assert len(HEADS) == 14 and "0.0" in NARRATION and "4.s3d" in NARRATION and "14.11" in NARRATION
+_cut = cuts("lecture01")      # tools/CUT_HOOKS.md: a cut line / section is gone from the narration on purpose
+assert len(HEADS) + len(_cut["sections"]) == 14 and ("0.0" in NARRATION or "0.0" in _cut["lines"]) and ("4.s3d" in NARRATION or "4.s3d" in _cut["lines"]) and ("14.11" in NARRATION or "14.11" in _cut["lines"])
 
 PARTS = {0: label("part_0_data_and_descriptive_statistics"),
          1: label("part_1_probability")}

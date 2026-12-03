@@ -174,7 +174,7 @@ class S11AI(LectureScene):
             self.play(FadeIn(r_head), FadeIn(right[0]), LaggedStart(*[Create(l) for l in right[1]], lag_ratio=0.2),
                       run_time=1.2)
             self.play(FadeIn(quote), run_time=0.5)
-            self.cue(tr, t, {"en": "That is the idea", "uz": "Bu uchinchi"})
+            self.cue(tr, t, {"en": "The Dirichlet also", "uz": "Dirixle taqsimoti uchinchi"})
             self.play(FadeIn(uses, shift=UP * 0.2), run_time=0.7)
         self.clear_all()
 

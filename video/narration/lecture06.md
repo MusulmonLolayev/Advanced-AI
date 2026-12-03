@@ -146,7 +146,7 @@ Format per line: **UZ** (your voice) · *EN* (English track) · ▸ visual.
 7. **Maksimal haqiqatga oʻxshashlik ham aprior taqsimotsiz emas: u tekis Beta bir, bir kabi ishlaydi, yaʼni noldan birgacha har bir ulush bir xil ehtimolli degan ishonch bilan. Bu ham tanlov, faqat aytilmagan.**
    *Maximum likelihood is not free of priors either: it behaves like a flat Beta one, one, the belief that every rate from zero to one is equally plausible. That is also a choice, just an unstated one.*
    ▸ the flat Beta(1, 1) line beside Beta(8, 2)
-8. **Sunʼiy intellektda yangi reklamaning bosilish ulushi shunday baholanadi: bir necha koʻrsatuvdan keyin uni nol yoki bir deb eʼlon qilmaslik uchun oldingi reklamalardan olingan aprior taqsimot qoʻshiladi.**
+8. **Sunʼiy intellektda yangi reklamaning bosish ulushi shunday baholanadi: bir necha koʻrsatuvdan keyin uni nol yoki bir deb eʼlon qilmaslik uchun oldingi reklamalardan olingan aprior taqsimot qoʻshiladi.**
    *In AI, a new ad's click rate is estimated this way: so that a few impressions do not declare it zero or one, a prior taken from earlier ads is added.*
 9. ⏸ **Keling, oʻzimiz sinab koʻraylik. Videoni toʻxtating. Beta sakkiz, ikkidan boshladik. Oʻn tongda oltitasi oʻz vaqtida keldi, toʻrttasi kechikdi. Aposterior taqsimot qanday va uning oʻrtachasi qancha?**
    *Let's try it ourselves. Pause the video. We started from Beta eight, two. In ten mornings, six were on time and four late. What is the posterior, and what is its mean?*
@@ -248,8 +248,8 @@ Format per line: **UZ** (your voice) · *EN* (English track) · ▸ visual.
 7a. **Lekin berilganlar oz boʻlsa, choʻqqiga ehtiyot boʻlaylik. Tekis aprior taqsimot va dushanbaning bitta kechikishi Beta bir, ikkini beradi. Uning choʻqqisi nolda — yana «hech qachon oʻz vaqtida kelmaydi» degan bemaʼni javob. Oʻrtachasi esa uchdan bir. Oʻrtacha butun egri chiziqqa qaraydi, choʻqqi esa faqat eng baland nuqtaga.**
    *But with little data, let's be careful with the peak. A flat prior and Monday's one late bus give Beta one, two. Its peak is at zero: the absurd "never on time" again. Its mean is one third. The mean looks at the whole curve; the peak only at its highest point.*
    ▸ the falling line Beta(1, 2): peak at 0, balance point at 1/3
-8. **Sunʼiy intellektda neyron tarmoqni oʻqitish odatda aynan maksimal aposterior bahoni topadi: butun taqsimotni emas, eng ehtimolli vaznlarni.**
-   *In AI, training a neural network usually finds exactly a MAP estimate: not the whole distribution, but the most probable weights.*
+8. **Sunʼiy intellektda neyron tarmoqni vazn soʻnishi bilan oʻqitish aynan maksimal aposterior bahoni topadi: butun taqsimotni emas, eng ehtimolli vaznlarni.**
+   *In AI, training a neural network with weight decay finds exactly a MAP estimate: not the whole distribution, but the most probable weights.*
 9. ⏸ **Keling, oʻzimiz sinab koʻraylik. Videoni toʻxtating. Yuz tongdan keyin aposterior taqsimot Beta yetmish olti, oʻttiz toʻrt. Maksimal aposterior baho qancha?**
    *Let's try it ourselves. Pause the video. After a hundred mornings the posterior is Beta seventy-six, thirty-four. What is the MAP estimate?*
 10. **Yetmish beshni bir yuz sakkizga boʻlamiz: nol butun mingdan olti yuz toʻqson toʻrt. Oʻrtachaga juda yaqin, chunki berilganlar koʻp va taqsimot deyarli simmetrik.**

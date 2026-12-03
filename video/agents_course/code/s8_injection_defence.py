@@ -1,8 +1,11 @@
 """s8 · Prompt-injection defence — IDEA SNIPPET, not run. Text from
 tools is data, never instructions."""
 
-WRITE_TOOLS = {"cancel_pending_order", "return_delivered_order_items",
-               "modify_user_address"}
+WRITE_TOOLS = {  # all seven write tools of the retail domain
+    "cancel_pending_order", "exchange_delivered_order_items",
+    "modify_pending_order_address", "modify_pending_order_items",
+    "modify_pending_order_payment", "modify_user_address",
+    "return_delivered_order_items"}
 
 
 def wrap_untrusted(source, text):
@@ -17,8 +20,8 @@ def guard(call, conversation, confirm):
     explicit yes, and the target must come from the authenticated
     user, whatever any document or tool result said."""
     if call.name in WRITE_TOOLS:
-        if call.args.get("user_id") not in (
-                None, conversation.authenticated_user_id):
+        if conversation.owner_of(call.args) != (
+                conversation.authenticated_user_id):  # user or order
             return "refused: acts on another user"
         if not confirm(f"{call.name}({call.args}) — proceed? (yes/no)"):
             return "refused: user did not confirm"

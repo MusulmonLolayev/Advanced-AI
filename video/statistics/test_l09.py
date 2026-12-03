@@ -27,7 +27,7 @@ class Section1WhyCorrelation(unittest.TestCase):
         self.assertEqual(round(V["r_from_slide"], 2), 0.77)               # 49.6 / (5.65 × 11.33)
 
     def test_fahrenheit(self):
-        self.assertEqual(round(V["cov_f"], 1), 89.2)                      # spoken; the slide's 89.3 is 49.6 × 1.8
+        self.assertEqual(round(V["cov_f"], 1), 89.2)                      # slide and narration; 89.3 was the rounded 49.6 × 1.8
         self.assertEqual(round(V["cov_f_slide"], 1), 89.3)
         self.assertAlmostEqual(V["r_f"], V["r"])                          # hands-on: units cancel
 
@@ -214,6 +214,33 @@ class Section11PCA(unittest.TestCase):
     def test_three_columns(self):
         self.assertEqual([round(100 * s, 1) for s in V["corr3_shares"]], [84.4, 11.6, 4.0])
         self.assertEqual([round(100 * s, 1) for s in V["corr3_cum"]], [84.4, 96.0, 100.0])
+
+
+class SlideText(unittest.TestCase):
+    """The slides quote the recomputed values (audit 2026-11-12: 89.3, the 22.4 C / 28 cup day, Anscombe IV)."""
+    TEX = Path(__file__).resolve().parents[2] / "statistics" / "lectures"
+    p0 = (TEX / "lecture09_correlation_regression.tex").read_text()
+    p1 = (TEX / "lecture09_multivariate.tex").read_text()
+
+    def test_fahrenheit_covariance_on_slide(self):
+        self.assertIn("reports $89.2$ instead", self.p0)
+        self.assertNotIn("89.3", self.p0)
+
+    def test_example_day_on_slide_is_in_the_data(self):
+        d = V["example_day"]
+        self.assertIn(f"reached ${d['t']:.1f}^\\circ$C and sold ${d['cups']:.1f}$ cups against a predicted ${d['pred']:.1f}$,"
+                      f" so $e = {d['cups']:.1f} - {d['pred']:.1f} = {d['resid']:.1f}$", self.p0)
+        self.assertNotIn("22.4^", self.p0)
+
+    def test_arrow_lengths_on_slide(self):
+        sds = [v ** 0.5 for v in V["eigvals"]]
+        self.assertEqual([round(x, 1) for x in sds], [12.2, 3.3])
+        self.assertIn("drawn $2\\sqrt{\\lambda}$ long", self.p1)
+        self.assertIn("standard deviations themselves are $12.2$ along $v_1$ against $3.3$ along $v_2$", self.p1)
+
+    def test_anscombe_iv_far_point_has_zero_residual(self):
+        self.assertAlmostEqual(V["anscombe"]["IV"]["resid_far_x"], 0.0, places=10)
+        self.assertIn("its residual is exactly $0$", self.p0)
 
 
 class Sources(unittest.TestCase):

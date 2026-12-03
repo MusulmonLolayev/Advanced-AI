@@ -5,7 +5,7 @@
 
 Narration: narration/m7_lecture01.md (DRAFT until approved), read by m7_lecture01_kit.py. Numbers:
 m7/raw/l01_numbers.json (m7/capture_l01.py, tested by m7/test_l01.py); agent runs: agents/class_agent/traces/.
-    LABEL_DRAFTS=narration/drafts/m7_l01 LANG_CODE=uz VOICE_ENGINE=navoiy JOBS=4 ./render.sh m7_lecture01 m
+    LANG_CODE=uz VOICE_ENGINE=navoiy JOBS=4 ./render.sh m7_lecture01 m
 """
 import importlib
 
@@ -17,3 +17,9 @@ for _n in range(11):
         _cls.__module__ = __name__
         globals()[_s] = _cls
         SCENES.append(_s)
+
+# tools/CUT_HOOKS.md (H3): the scenes of a cut section are left out
+from lecture_kit import cuts, without_cut_sections
+if cuts("m7_lecture01")["sections"]:
+    _keep = {c.__name__ for c in without_cut_sections("m7_lecture01", [globals()[_s] for _s in SCENES])}
+    SCENES = [_s for _s in SCENES if _s in _keep]

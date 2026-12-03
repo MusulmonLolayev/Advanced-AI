@@ -343,5 +343,29 @@ class Integrity(unittest.TestCase):
         self.assertGreaterEqual(len(shown), 7)
 
 
+class Audit20261112(unittest.TestCase):
+    """Fixes from the 2026-11-12 audit."""
+    def test_grading_is_db_plus_judged_assertions(self):
+        tasks = json.loads((C.RETAIL / "tasks.json").read_text())
+        basis = [tuple(x["evaluation_criteria"].get("reward_basis") or []) for x in tasks]
+        self.assertEqual(len(tasks), 114)
+        self.assertFalse(any("COMMUNICATE" in b for b in basis))          # "required messages" never gate a retail reward
+        self.assertEqual(sum("NL_ASSERTION" in b for b in basis), 112)
+        self.assertEqual(sum(bool(x["evaluation_criteria"].get("nl_assertions")) for x in tasks), 40)
+        self.assertTrue(said("on some tasks, has a model judge whether the agent said what it had to"))
+
+    def test_cost_excludes_judge(self):
+        self.assertTrue(said("The agent and customer calls cost"))
+
+    def test_snippets_match_narration(self):
+        rag = (CODE / "s5_rag_hybrid.py").read_text()
+        self.assertIn("rerank(question, candidates[:50])[:top]", rag)     # funnel: 50 -> 5
+        guard = (CODE / "s8_injection_defence.py").read_text()
+        write = set(re.findall(r'"(\w+)"', guard.split("WRITE_TOOLS = {")[1].split("}")[0]))
+        tools = json.loads((C.HERE / "raw/tau2_retail_tools.json").read_text())["tools"]
+        self.assertEqual(write, {x["name"] for x in tools if x["type"] == "WRITE"})   # "guards every write"
+        self.assertTrue(all(len(l) <= 72 for l in guard.splitlines()))
+
+
 if __name__ == "__main__":
     unittest.main()

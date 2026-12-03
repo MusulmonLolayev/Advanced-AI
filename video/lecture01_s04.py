@@ -10,7 +10,7 @@ import json
 import numpy as np
 from lecture01_kit import *
 
-RAW = Path(__file__).parent / "statistics" / "raw"
+RAW = Path(__file__).resolve().parent / "statistics" / "raw"
 D = json.loads((RAW / "v01_numbers.json").read_text())
 SAL = np.sort(np.loadtxt(RAW / "v01_salaries.txt"))
 DRINKERS = np.sort(np.loadtxt(RAW / "v01_drinkers.txt"))

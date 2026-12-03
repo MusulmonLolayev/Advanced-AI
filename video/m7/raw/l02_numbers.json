@@ -1,0 +1,356 @@
+{
+ "fixed_part": 1200,
+ "cache_ratio": 5.5,
+ "p_good_k_long": 0.599,
+ "p_good": 0.95,
+ "k_long": 10,
+ "articles": 581,
+ "art_1182_exists": false,
+ "art_999_exists": false,
+ "q2_listed": [
+  "182",
+  "184",
+  "397",
+  "415",
+  "427"
+ ],
+ "q2_fetched": [
+  182,
+  415
+ ],
+ "q2_fetch_steps": [
+  2,
+  3
+ ],
+ "q2_cited_with_tools": [
+  "182",
+  "415"
+ ],
+ "q2_cited_no_tools": [
+  "182",
+  "183"
+ ],
+ "q3_steps": 7,
+ "required": [
+  "query"
+ ],
+ "optional": [
+  "code"
+ ],
+ "call_problems": {
+  "ok": [],
+  "no_query": [
+   "query is required"
+  ],
+  "query_is_number": [
+   "query must be a string"
+  ],
+  "code_off_list": [
+   "code must be one of the listed values"
+  ]
+ },
+ "routes": 3,
+ "spellings": 4,
+ "spellings_known": 1,
+ "spellings_en": 3,
+ "parallel_calls": 3,
+ "candidates": 5,
+ "survivors": [
+  "2",
+  "\""
+ ],
+ "masked": [
+  " the",
+  "}",
+  " Article"
+ ],
+ "candidate_scores": [
+  [
+   "2",
+   -0.4,
+   -0.4
+  ],
+  [
+   "\"",
+   -1.9,
+   -1.9
+  ],
+  [
+   " the",
+   -3.1,
+   "-inf"
+  ],
+  [
+   "}",
+   -4.0,
+   "-inf"
+  ],
+  [
+   " Article",
+   -4.6,
+   "-inf"
+  ]
+ ],
+ "dfa_allowed": {
+  "q0": [
+   "\""
+  ],
+  "q1": [
+   "digit"
+  ],
+  "q2": [
+   "\"",
+   "digit"
+  ],
+  "q3": []
+ },
+ "dfa_walk": [
+  "q0",
+  "q1",
+  "q2",
+  "q2",
+  "q2",
+  "q3"
+ ],
+ "dfa_accepts": {
+  "\"182\"": true,
+  "\"": false,
+  "\"\"": false,
+  "\"18": false
+ },
+ "toy_index": {
+  "q0": [
+   "\""
+  ],
+  "q1": [
+   "2",
+   "18"
+  ],
+  "q2": [
+   "\"",
+   "2",
+   "18"
+  ],
+  "q3": []
+ },
+ "masks": {
+  "q1": [
+   1,
+   0,
+   0,
+   0,
+   0
+  ],
+  "q2": [
+   1,
+   1,
+   0,
+   0,
+   0
+  ]
+ },
+ "after_18": "q2",
+ "nest_stacks": [
+  "{",
+  "{",
+  "{",
+  "{",
+  "{",
+  "{",
+  "{{",
+  "{{",
+  "{{",
+  "{{",
+  "{{",
+  "{{",
+  "{{[",
+  "{{[",
+  "{{[",
+  "{{[",
+  "{{[",
+  "{{",
+  "{",
+  ""
+ ],
+ "nest_pairs": [
+  [
+   0,
+   19
+  ],
+  [
+   6,
+   18
+  ],
+  [
+   12,
+   17
+  ]
+ ],
+ "nest_depth": 3,
+ "art_183_exists": true,
+ "notools_hours": [
+  "24",
+  "36"
+ ],
+ "notools_claim": "Yes, it differs for employees under 18: they are subject to reduced working time \u2014 no more than 24 hours per week for workers under 16, and no more than 36 hours per week for workers aged 16 to 18 [Art. 183]. Therefore, the 40-hour normal maximum does not apply to them; their maximum is lower [Art. 183].",
+ "enum_ids": {
+  "count": 581,
+  "first": [
+   "1",
+   "2",
+   "3"
+  ],
+  "last": "581"
+ },
+ "willard_year": 2023,
+ "magesh_year": 2024,
+ "uk": {
+  "articles": 118,
+  "missing_id": "WTR 99",
+  "art_1182_exists": false,
+  "art_999_exists": false,
+  "week_hours": "48",
+  "q1_first_query": "maximum weekly working time",
+  "q2_listed": [
+   "WTR 4",
+   "WTR 5A",
+   "WTR 20",
+   "WTR 11",
+   "WTR 30B"
+  ],
+  "q2_fetched_all": [
+   "WTR 4",
+   "WTR 5A",
+   "WTR 2"
+  ],
+  "q2_fetched": [
+   "WTR 4",
+   "WTR 5A"
+  ],
+  "q2_fetch_steps": [
+   2,
+   3
+  ],
+  "q2_cited_with_tools": [
+   "WTR 2",
+   "WTR 4",
+   "WTR 5A"
+  ],
+  "q2_cited_no_tools": [
+   "WTR 2",
+   "WTR 4",
+   "WTR 5",
+   "WTR 5A"
+  ],
+  "q2_cites_no_tools": [
+   "WTR 4(1)",
+   "WTR 4(2)",
+   "WTR 5(1)",
+   "WTR 2",
+   "WTR 5A(1)"
+  ],
+  "notools_hours": [
+   "48",
+   "40"
+  ],
+  "notools_claim": "written agreement to opt out",
+  "notools_bad": "WTR 5",
+  "notools_bad_cite": "WTR 5(1)",
+  "art_183_exists": true,
+  "q3_steps": 4,
+  "enum_ids": {
+   "count": 118,
+   "first": [
+    "WTR 1",
+    "WTR 2",
+    "WTR 3"
+   ],
+   "last": "NMWA 56"
+  },
+  "spellings_en": 3,
+  "spellings_known": 1,
+  "dfa_walk": [
+   "q0",
+   "q1",
+   "q2",
+   "q2",
+   "q3"
+  ],
+  "dfa_accepts": {
+   "\"11\"": true,
+   "\"": false,
+   "\"\"": false,
+   "\"1": false
+  },
+  "after_18": "q2",
+  "regs_after_prefix": [
+   "WTR 11"
+  ],
+  "candidate_scores": [
+   [
+    "2",
+    -0.4,
+    -0.4
+   ],
+   [
+    "\"",
+    -1.9,
+    -1.9
+   ],
+   [
+    " the",
+    -3.1,
+    "-inf"
+   ],
+   [
+    "}",
+    -4.0,
+    "-inf"
+   ],
+   [
+    " Regulation",
+    -4.6,
+    "-inf"
+   ]
+  ],
+  "survivors": [
+   "2",
+   "\""
+  ],
+  "masked": [
+   " the",
+   "}",
+   " Regulation"
+  ],
+  "toy_index": {
+   "q0": [
+    "\""
+   ],
+   "q1": [
+    "2",
+    "11"
+   ],
+   "q2": [
+    "\"",
+    "2",
+    "11"
+   ],
+   "q3": []
+  },
+  "call_problems": {
+   "ok": [],
+   "no_query": [
+    "query is required"
+   ],
+   "query_is_number": [
+    "query must be a string"
+   ],
+   "code_off_list": [
+    "code must be one of the listed values"
+   ]
+  }
+ },
+ "apibench_total": 1645,
+ "q_format_k": 0.82,
+ "schema_billed": 4000
+}

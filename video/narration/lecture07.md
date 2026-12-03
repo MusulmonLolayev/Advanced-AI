@@ -23,8 +23,8 @@ on screen. Screen labels are words only.
 **Numbers:** every figure comes from `video/statistics/raw/l07_numbers.json` / `l07_figures.txt`
 (`capture_l07.py`, unit-tested in `test_l07.py`). The hundred bus mornings are Lecture 6's, regenerated from its seed.
 **Slides:** every number the slides print agrees with the computation. One note on the figure script, not the slides:
-`generate_information_theory_graphics.py` prints «KL(uniform ‖ p) = 0.2500 bits (asymmetric)», but KL(p ‖ uniform) is
-also 0.25, so that pair is in fact symmetric. The slides use the always-sunny pair (0.82 vs 0.54), which is right;
+`generate_information_theory_graphics.py` used to print «KL(uniform ‖ p) = 0.2500 bits (asymmetric)», but KL(p ‖ uniform) is
+also 0.25, so that pair is in fact symmetric (the label is fixed, 2026-11-12). The slides use the always-sunny pair (0.82 vs 0.54), which is right;
 section 9's pause uses the equal pair on purpose.
 
 **Terms to confirm** (new in this lecture):
@@ -395,8 +395,8 @@ Format per line: **UZ** (your voice) · *EN* (English track) · ▸ visual.
 9. **Nol butun yuzdan sakson birdan nol butun yuzdan yetmish toʻqqizni ayiramiz: taxminan nol butun yuzdan ikki bit. Kulrang osmonning nol butun mingdan ikki yuz oʻn ikkisi yonida — taxminan oʻndan bir.**
    *Zero point eight one minus zero point seven nine: about zero point zero two bits. Beside the grey sky's zero point two one two, about a tenth.*
    ▸ 0.81 − 0.79 ≈ 0.02
-10. **Keyingi maʼruzalarda: sakkizinchi maʼruzada entropiya biz bilganlarimizni hisobga olgan holda taqsimot maksimallashtiradigan miqdor sifatida qaytadi — Gauss, Bernulli va Puasson taqsimotlari shu bitta tamoyildan chiqadi. Oʻninchi maʼruzada modelning yangi berilganlardagi oʻrtacha minus logarifmik haqiqatga oʻxshashligi — uning haqiqatga nisbatan kross-entropiyasi, perpleksiya aynan shuni koʻrsatadi.**
-    *Coming up: in Lecture 8, entropy returns as the quantity a distribution maximises given what we know, and the Gaussian, the Bernoulli and the Poisson all fall out of that one principle. In Lecture 10, a model's average negative log-likelihood on new data is its cross-entropy against reality, which is what perplexity reports.*
+10. **Keyingi maʼruzalarda: sakkizinchi maʼruzada Bernulli, Puasson, Gauss va kategorial taqsimotlarni bitta umumiy koʻrinishda qayta yozamiz, logit va softmaks shu koʻrinishdan kelib chiqadi, bu oilaning ikki aʼzosi orasidagi Kulbak–Leybler divergensiyasi esa yopiq koʻrinishdagi formula bilan yoziladi. Oʻninchi maʼruzada modelning aytgan ehtimolliklari haqiqatda roʻy beradigan narsalarga mos kelish-kelmasligini tekshiramiz, buni kalibrlash deymiz.**
+    *Coming up: in Lecture 8, the Bernoulli, the Poisson, the Gaussian and the Categorical are rewritten in one form, the logit and the softmax fall out of it, and the KL divergence between two members of the family has a closed form. In Lecture 10, we check whether a model's stated probabilities match what actually happens, which is calibration.*
 11. **Keling, maʼruzani yakunlaylik. Entropiya — aniqlash uchun kerak boʻlgan «ha yoki yoʻq» savollarining oʻrtacha soni, yaʼni oʻrtacha ajablanish. Aniqlikda u nol, tekis taqsimotda eng katta.**
     *Let's wrap up the lecture. Entropy is the average number of yes-or-no questions needed to pin down an outcome, the average surprise. It is zero for certainty and largest for a uniform distribution.*
 12. **Kross-entropiya — haqiqat pi boʻlganda kyu ishonchidan foydalanishning narxi. U entropiyadan hech qachon past emas, belgilangan sinf bilan esa beshinchi maʼruzadagi yoʻqotish funksiyasining oʻzi.**

@@ -110,8 +110,8 @@ Format per line: **UZ** (your voice) · *EN* (English track) · ▸ visual.
     *The thought is exactly the place where the model can write: "that search gave nothing useful; I will narrow the query".*
 23. **Har bir navbatda model shu paytgacha yozilgan butun matnni qaytadan oʻqiydi va keyingi fikrni yozadi. Boshqa hech narsa eslab qolinmaydi.**
     *Every turn the model re-reads the whole text written so far and writes the next thought. Nothing else is remembered.*
-24. **Yao va uning hamkasblari oʻtkazgan tajribalarda aralash sikl (mixed loop) ham savollarga javob berish, ham interaktiv vazifalarni bajarish boʻyicha oddiy usullarning ikkalasidan ham ustun keldi.**
-    *In Yao and colleagues' experiments, the mixed loop beat both simple ways, on question answering and on interactive tasks.*
+24. **Yao va uning hamkasblari oʻtkazgan tajribalarda aralash sikl (mixed loop) savollarga javob berishda faqat harakat usulidan ustun keldi, interaktiv vazifalarda esa taqlid qilib oʻrganish va kuchaytirib oʻrganish usullaridan ham ustun boʻldi. Faqat fikrlash bilan solishtirganda esa natijalar har xil: faktlarni tekshirishda aralash sikl yutdi, biroq HotpotQA savollarida faqat fikrlashning oʻzi biroz oldinda boʻldi, u yerdagi eng yaxshi natija esa ikkalasini birlashtirganda chiqdi.**
+    *In Yao and colleagues' experiments, the mixed loop beat acting only on question answering, and on interactive tasks it beat imitation and reinforcement learning. Against thinking only the picture is mixed: it won on fact checking, but on HotpotQA chain of thought alone was a little ahead, and the best result there came from combining the two.*
 25. **Keling, toʻxtab, oʻylab koʻraylik: faqat harakatlarga asoslanadigan agent oʻn sakkiz yoshga toʻlmaganlar masalasida qayerda xatoga yoʻl qoʻyishi mumkin?**
     *Let's stop and think: where could an act-only agent go wrong on the under-eighteen question?*
     ▸ pause card

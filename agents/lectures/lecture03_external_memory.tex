@@ -152,7 +152,7 @@ The analogy is virtual memory: main context is RAM, external context is disk. Th
 \begin{itemize}
   \item A longer window buys room, not memory: cost still grows quadratically, attention still sags in the middle, and the session still ends.
   \pause
-  \item In-context, you have three moves -- truncate, summarise, compress -- and all three cost the cached prefix. Spend that when the \textbf{window} binds, not the bill.
+  \item In-context, you have three moves -- truncate, summarise, compress -- and all three lose the cache from the edit point on. Pay that price when the \textbf{window} binds, not the bill.
   \pause
   \item Outside the window: a \textbf{key--value store} for small facts, a \textbf{document store} for the corpus, an \textbf{episodic buffer} for what happened.
   \pause
@@ -166,7 +166,7 @@ The analogy is virtual memory: main context is RAM, external context is disk. Th
 \begin{itemize}
   \item Packer et al.\ (2023). \textit{MemGPT: Towards LLMs as Operating Systems.} --- the paging architecture, and self-directed memory edits.
   \pause
-  \item Liu, Lin, Hewitt, Paranjape, Bevilacqua, Petroni \& Liang (2023). \textit{Lost in the Middle: How Language Models Use Long Contexts.} TACL. --- why where a fact sits changes whether it is used.
+  \item Liu, Lin, Hewitt, Paranjape, Bevilacqua, Petroni \& Liang (2023; \emph{TACL}, 2024). \textit{Lost in the Middle: How Language Models Use Long Contexts.} --- why where a fact sits changes whether it is used.
   \pause
   \item \textbf{Next lecture:} when one agent is not enough -- task decomposition, the orchestrator--subagent pattern, and what happens to memory when several agents share it.
 \end{itemize}

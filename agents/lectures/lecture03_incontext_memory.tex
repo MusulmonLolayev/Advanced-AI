@@ -129,15 +129,15 @@
 
 \begin{frame}{The Cache Tax of Every Rewrite}
 \begin{itemize}
-  \item All three rewrite the history, so all three change the prompt from the edit point onward -- and the cached prefix dies there. This is the cost Lecture 1 deferred.
+  \item All three rewrite the history, so all three change the prompt from the edit point onward -- and the cache is lost from there on. This is the cost Lecture 1 deferred.
   \pause
   \item \textbf{Worked numbers} ($S=1{,}200$, $a=500$, DeepSeek off-peak rates):
   \begin{itemize}
     \item \emph{No rewrite:} turn $11$ sends $6{,}200$ tokens $= 5{,}700$ cached $+\ 500$ new $\Rightarrow \$0.000092$.
-    \item \emph{After a rewrite:} $4{,}500$ tokens of history compressed into a $600$-token summary leaves $1{,}800$ tokens, \emph{all} at the uncached rate $\Rightarrow \$0.000270$.
+    \item \emph{After a rewrite:} $4{,}500$ tokens of history compressed into a $600$-token summary; the $1{,}200$-token fixed prefix sits before the edit point and stays cached, while the summary and the turn's own $500$ tokens are new: $1{,}200$ cached $+\ 1{,}100$ new $\Rightarrow \$0.000169$.
   \end{itemize}
   \pause
-  \item So the rewrite turn costs about $2.9\times$ a normal turn -- and you kept $13\%$ of what the history said.
+  \item So the rewrite turn costs about $1.8\times$ a normal turn -- and you kept $13\%$ of what the history said.
   \pause
   \item Both of those are prices worth paying eventually. Neither is worth paying early.
 \end{itemize}

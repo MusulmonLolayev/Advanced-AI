@@ -4,7 +4,7 @@ from m7_lecture01_kit import *
 
 class S00Opening(Scene7):
     def construct(self):
-        card = title_card(label("m7_title"), label("m7_subtitle"))
+        card = title_card(label("m7l1_title"), label("m7l1_subtitle"))
         with self.say("0.0") as (tr, t):
             self.play(FadeIn(card, shift=UP * 0.3), run_time=0.8)
 

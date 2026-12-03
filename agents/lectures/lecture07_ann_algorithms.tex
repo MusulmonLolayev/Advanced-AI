@@ -26,16 +26,18 @@
 % ─── The scale wall ─────────────────────────────────────────────────────────
 \begin{frame}{Why Is Exact Search Too Slow?}
 \begin{columns}[T]
-\column{0.50\textwidth}
+\column{0.55\textwidth}
 \small
 \begin{itemize}
-  \item Lecture 6 turned every article into a vector. Finding the closest one is a dot product against \emph{every} stored vector -- $N$ of them, each $D$-dimensional.
+  \item Lecture 6 turned every article into a vector. The closest one needs a dot product against \emph{every} stored vector: $N$ of them, each $D$-dimensional.
   \pause
   \item That is $O(ND)$ per query, and it is entirely predictable. At $D = 1024$: about $2$\,ms at $7{,}368$ vectors, $30$\,ms at $10^5$, close to $300$\,ms at $10^6$.
   \pause
-  \item \textbf{Nothing is wrong with the code.} The work is linear in $N$, so a corpus $100\times$ larger costs $100\times$ more -- there is no constant factor left to win.
+  \item \textbf{Nothing is wrong with the code.} The work is linear in $N$, so a corpus $10\times$ larger costs $10\times$ more -- there is no constant factor left to win.
+  \pause
+  \item \textbf{Fast enough?} The $10$\,ms budget line is crossed where $10\,\mathrm{ms} \div 0.3\,\mu\mathrm{s} \approx 33{,}000$ vectors.
 \end{itemize}
-\column{0.48\textwidth}
+\column{0.43\textwidth}
 \centering
 \includegraphics[width=\linewidth]{figures/ann/ann_scale_wall.pdf}
 
@@ -52,7 +54,7 @@
   \pause
   \item An HNSW index over the same $7{,}368$ vectors might reach $0.3$\,ms. You would have bought $1.7$\,ms and paid for it with a build step, a dependency, and a recall below $1$.
   \pause
-  \item \textbf{Rule of thumb:} below roughly $10^5$ vectors, scan exhaustively. This lecture is about $10^6$ to $10^9$, where that stops being an option.
+  \item \textbf{Rule of thumb:} below roughly $33{,}000$ vectors (the $10$\,ms line above), scan exhaustively. This lecture is about $10^6$ to $10^9$, where that stops being an option.
 \end{itemize}
 \pause
 \begin{rlpitfall}
@@ -191,11 +193,11 @@ Each codebook holds $256$ centroids, so one byte names a piece. $M = 64$ pieces 
 \column{0.48\textwidth}
 \small
 \begin{itemize}
-  \item IVF at $\texttt{nprobe} = 1$ scans $0.8\%$ of the corpus and recovers only $30\%$ of the true top ten. At $\texttt{nprobe} = 16$ it scans $11\%$ and recovers $94\%$.
+  \item IVF at $\texttt{nprobe} = 1$ scans $0.6\%$ of the corpus and recovers only $25\%$ of the true top ten. At $\texttt{nprobe} = 16$ it scans $11\%$ and recovers $94\%$.
   \pause
   \item PQ alone is worse than either -- at $32\times$ compression it recovers about a quarter. \textbf{So nobody uses PQ alone:} it produces a \emph{shortlist}, which is then re-scored with the exact vectors.
   \pause
-  \item Re-ranking $2.5\%$ of the corpus exactly recovers $94\%$, at a thirty-second of the memory.
+  \item Re-ranking $2.5\%$ of the corpus exactly recovers $95\%$, with the codes at a thirty-second of the memory; the exact vectors stay stored, on slower storage.
 \end{itemize}
 \column{0.50\textwidth}
 \centering

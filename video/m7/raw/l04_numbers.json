@@ -1,0 +1,109 @@
+{
+ "fixed_part": 1200,
+ "step": 500,
+ "cents_new": 15.0,
+ "cents_cached": 0.3,
+ "price_ratio": 50,
+ "single_steps": 12,
+ "subagents": 3,
+ "sub_steps": 4,
+ "orch_turns": 4,
+ "orch_step": 800,
+ "single_fixed_total": 14400,
+ "single_triangle": 33000,
+ "single_bill": 47400,
+ "sub_fixed_total": 4800,
+ "sub_triangle": 3000,
+ "sub_bill": 7800,
+ "subs_bill": 23400,
+ "orch_bill": 9600,
+ "split_bill": 33000,
+ "saving_percent": 30,
+ "single_full": 6700,
+ "single_cached": 40700,
+ "sub_full": 2700,
+ "subs_full": 8100,
+ "orch_full": 3600,
+ "split_full": 11700,
+ "split_cached": 21300,
+ "single_cost": 0.00113,
+ "split_cost": 0.00182,
+ "single_cents": 0.11,
+ "split_cents": 0.18,
+ "eval_queries": 500,
+ "single_eval": 0.56,
+ "split_eval": 0.91,
+ "bill_ratio": 1.6,
+ "p_step": 0.95,
+ "split_steps": 16,
+ "rel_single": 0.54,
+ "rel_split": 0.44,
+ "p_draft": 0.8,
+ "p_catch": 0.9,
+ "p_retry": 0.8,
+ "with_verifier": 0.94,
+ "p_catch_pause": 0.7,
+ "with_weaker_verifier_exact": 0.912,
+ "with_weaker_verifier": 0.91,
+ "dylan": {
+  "year": 2026,
+  "team": 0.769,
+  "single": 0.754,
+  "p": 0.8,
+  "calls_ratio": 1.8
+ },
+ "park": {
+  "year": 2023,
+  "agents": 25
+ },
+ "wu_year": 2023,
+ "retry_limit": 2,
+ "questions_before_adding": 3,
+ "sprint_verifier": 3,
+ "sprint_harness": 4,
+ "snippets": 40,
+ "articles": 581,
+ "q1_steps": 3,
+ "q1_candidates": [
+  "182",
+  "437",
+  "482",
+  "145",
+  "181"
+ ],
+ "q1_fetched": [
+  "182"
+ ],
+ "q1_cited": [
+  "182"
+ ],
+ "q1_hours": [
+  "40"
+ ],
+ "art_182_forty": true,
+ "uk": {
+  "articles": 118,
+  "question": "What is the maximum weekly working time?",
+  "q1_steps": 5,
+  "q1_candidates": [
+   "WTR 4",
+   "WTR 5A",
+   "WTR 20",
+   "WTR 11",
+   "WTR 30B"
+  ],
+  "q1_fetched": [
+   "WTR 4",
+   "WTR 5A"
+  ],
+  "q1_empty_reply": [
+   3
+  ],
+  "q1_cited": [
+   "WTR 4",
+   "WTR 5A"
+  ],
+  "wtr_4_average_48": true,
+  "wtr_5a_40": true
+ }
+}

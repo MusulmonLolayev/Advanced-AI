@@ -335,7 +335,7 @@ Format per line: **UZ** (your voice) · *EN* (English track) · ▸ visual.
    *If the null hypothesis is true and we reject it, that is a Type I error, a false alarm. If the null hypothesis is false and we do not reject it, that is a Type II error: we missed the difference.*
    ▸ the 2×2 table: rad etamiz / rad etmaymiz × H₀ toʻgʻri / H₀ notoʻgʻri
 3. **Bu ikkinchi maʼruzadagi tibbiy test jadvalining oʻzi, faqat yangi nomlar bilan. Birinchi tur xato — yolgʻon musbat, ikkinchi tur xato — yolgʻon manfiy. Oʻn ming kishidan toʻrt yuz toʻqson besh sogʻlom kishini kasal deb topgan test toʻrt yuz toʻqson beshta birinchi tur xato qilgan edi.**
-   *This is Lecture 2's medical-test table under new names. A Type I error is a false positive; a Type II error is a false negative. The test that found four hundred and ninety-five healthy people of ten thousand ill made four hundred and ninety-five Type I errors.*
+   *This is Lecture 2's medical-test table under new names. A Type I error is a false positive; a Type II error is a false negative. Of ten thousand people, the test wrongly flagged four hundred and ninety-five healthy ones as ill: four hundred and ninety-five Type I errors.*
    ▸ Lecture 2's screening table beside the new one, the 495 cell lit
 4. **Chegara bu muvozanatni boshqaradi. Nol butun yuzdan besh oʻrniga nol butun yuzdan birni talab qilsak, yolgʻon signallar kamayadi, oʻtkazib yuborilgan farqlar esa koʻpayadi.**
    *The threshold controls the trade. Demanding zero point zero one instead of zero point zero five makes false alarms rarer and misses more common.*

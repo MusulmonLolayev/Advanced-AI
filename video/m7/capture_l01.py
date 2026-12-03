@@ -7,6 +7,7 @@ recordings (agents/class_agent/traces/), whose facts agents/class_agent/test_cla
     uv run python m7/capture_l01.py        (from video/) -> m7/raw/l01_numbers.json
 """
 import json
+from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
 
 HERE = Path(__file__).parent
@@ -16,6 +17,13 @@ PRICE_IN, PRICE_CACHED = 0.15, 0.003     # US$ per million input tokens, off-pea
 EVAL_RUNS = 500                          # a 500-query evaluation
 P_GOOD, K_LONG = 0.95, 10                # errors compound: one step right with p, k steps
 P_LEVER, K_SHORT = 0.90, 5               # fewer steps against a better model
+# Yao et al. 2023, Table 1 (PaLM-540B prompting): HotpotQA exact match, FEVER accuracy
+REACT_TABLE = {"CoT": (29.4, 56.3), "Act": (25.7, 58.9), "ReAct": (27.4, 60.9)}
+
+
+def usd5(x):
+    """US$ to five decimals, half up (round() on a float turned 0.005175 into 0.00517)."""
+    return float(Decimal(repr(round(x, 9))).quantize(Decimal("0.00001"), rounding=ROUND_HALF_UP))
 
 
 def billed(n):
@@ -33,9 +41,9 @@ def compute():
     fresh = S + A * (n - 1)                                  # the prefix once, then each step's new tokens
     cached = billed(n) - fresh
     c["fresh_10"], c["cached_10"] = fresh, cached
-    c["cost_cached_10"] = round((fresh * PRICE_IN + cached * PRICE_CACHED) / 1e6, 5)
-    c["cost_full_10"] = round(billed(n) * PRICE_IN / 1e6, 5)
-    c["cache_ratio"] = round(c["cost_full_10"] / c["cost_cached_10"], 1)
+    c["cost_cached_10"] = usd5((fresh * PRICE_IN + cached * PRICE_CACHED) / 1e6)
+    c["cost_full_10"] = usd5(billed(n) * PRICE_IN / 1e6)
+    c["cache_ratio"] = round(billed(n) * PRICE_IN / (fresh * PRICE_IN + cached * PRICE_CACHED), 1)
     c["eval_cached"] = round(EVAL_RUNS * (fresh * PRICE_IN + cached * PRICE_CACHED) / 1e6, 2)
     c["eval_full"] = round(EVAL_RUNS * billed(n) * PRICE_IN / 1e6, 2)
     c["turn_1"], c["turn_2"], c["turn_3"] = (S + (t - 1) * A for t in (1, 2, 3))   # what each turn sends
@@ -47,6 +55,7 @@ def compute():
     c["p_lever_k_long"] = round(P_LEVER ** K_LONG, 2)
     c["p_lever_k_short"] = round(P_LEVER ** K_SHORT, 2)
     c["p_99_k_20"] = round(0.99 ** 20, 3)                    # the pause question in the compounding section
+    c["react_table"] = {k: list(v) for k, v in REACT_TABLE.items()}
     return c
 
 

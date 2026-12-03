@@ -11,7 +11,7 @@ def chain(names, colors=None, buff=1.0, width=2.4):
 
 def agent_diagram():
     q = node(label("m7_question"))
-    m = node(label("m7_model"), color=THINK)
+    m = node(label("model"), color=THINK)
     a = node(label("m7_answer"), color=HILITE)
     VGroup(q, m, a).arrange(RIGHT, buff=1.6)
     tool = node(label("m7_tool"), color=GOOD).next_to(m, DOWN, buff=1.3)
@@ -60,7 +60,7 @@ class S01Why(Scene7):
 
         diagram, back = agent_diagram()
         diagram.move_to(DOWN * 0.3)
-        name2 = txt(label("m7_agent"), size=32, weight=BOLD, color=HILITE).to_edge(UP, buff=SAFE + 0.4)
+        name2 = txt(label("agent"), size=32, weight=BOLD, color=HILITE).to_edge(UP, buff=SAFE + 0.4)
         decides = txt(label("m7_model_decides"), size=28, color=THINK).to_edge(DOWN, buff=SAFE + 0.5)
         with self.say("1.6") as (tr, t):
             self.play(FadeIn(name2), FadeIn(diagram[:3]), FadeIn(diagram[4]), run_time=0.8)
@@ -77,7 +77,7 @@ class S01Why(Scene7):
         VGroup(pipe_name, pipe).arrange(RIGHT, buff=0.6).to_edge(UP, buff=SAFE + 0.4)
         diagram2, back2 = agent_diagram()
         diagram2.scale(0.8).move_to(DOWN * 1.2)
-        agent_name = txt(label("m7_agent"), size=26, weight=BOLD, color=HILITE).next_to(diagram2, LEFT, buff=0.5)
+        agent_name = txt(label("agent"), size=26, weight=BOLD, color=HILITE).next_to(diagram2, LEFT, buff=0.5)
         with self.say("1.7") as (tr, t):
             self.play(FadeIn(pipe_name), FadeIn(pipe), run_time=0.6)
             self.play(FadeIn(agent_name), FadeIn(diagram2), run_time=0.6)
@@ -86,7 +86,7 @@ class S01Why(Scene7):
                 self.play(ShowPassingFlash(back2.copy().set_stroke(YELLOW, width=10), time_width=0.6), run_time=0.9)
         self.clear_all()
 
-        card = pause([label("m7_pause_leave"), label("m7_pause_teen"), label("m7_pause_which")])
+        card = pause([label("m7l1_pause_leave"), label("m7l1_pause_teen"), label("m7l1_pause_which")])
         with self.say("1.8") as (tr, t):
             self.play(FadeIn(card), run_time=0.6)
         self.hands_on()

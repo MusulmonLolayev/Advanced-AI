@@ -66,7 +66,7 @@ class S10Compound(Scene7):
                 self.play(FadeIn(x, shift=RIGHT * 0.2), run_time=0.5)
         self.clear_all()
 
-        card = pause([label("m7_pause_99")])
+        card = pause([label("m7l1_pause_99")])
         math = MathTex(r"p = 0.99,\quad k = 20,\quad p^{k} = \;?", font_size=48).next_to(card, DOWN, buff=0.5)
         with self.say("10.83") as (tr, t):
             self.play(FadeIn(card), FadeIn(math), run_time=0.6)
@@ -79,7 +79,7 @@ class S10Compound(Scene7):
 
 class S10Closing(Scene7):
     def construct(self):
-        rows = VGroup(*[txt(label(k), size=32) for k in ("m7_sum_agent", "m7_sum_react", "m7_sum_context",
+        rows = VGroup(*[txt(label(k), size=32) for k in ("m7_model_decides", "m7_sum_react", "m7_sum_context",
                                                           "m7_sum_reliability")]).arrange(DOWN, aligned_edge=LEFT, buff=0.4)
         with self.say("10.85") as (tr, t):
             for x, k in zip(rows, [{"uz": "Agent bu", "en": "An agent is"}, {"uz": "Riekt fikr", "en": "ReAct takes"},
@@ -87,7 +87,7 @@ class S10Closing(Scene7):
                 self.cue(tr, t, k)
                 self.play(FadeIn(x, shift=RIGHT * 0.2), run_time=0.5)
         self.clear_all()
-        nxt = txt(label("m7_next"), size=44, weight=BOLD, color=RLBLUE)
+        nxt = txt(label("m7l1_next"), size=44, weight=BOLD, color=RLBLUE)
         with self.say("10.86") as (tr, t):
             self.play(FadeIn(nxt), run_time=0.7)
         self.clear_all()

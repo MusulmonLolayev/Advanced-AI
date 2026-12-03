@@ -164,5 +164,91 @@ class Draft4Illustrations(unittest.TestCase):
         self.assertLess(abs(s["share"][-1] - s["p"]), 0.01)                  # ten thousand: settled
 
 
+class AuditSlideNumbers(unittest.TestCase):
+    """Slide numbers that had no test (audit 2026-11-12): each is recomputed from the raw inputs."""
+    def test_payroll_mean_median(self):                                 # slides "average $52k", "below $48k"
+        self.assertEqual(round(SAL.mean()), 51_613)
+        self.assertEqual(round(float(np.median(SAL))), 47_697)
+        self.assertEqual((round(SAL.mean() / 1000), round(float(np.median(SAL)) / 1000)), (52, 48))
+        self.assertEqual((round(SAL.min()), round(SAL.max())), (27_092, 151_117))
+        self.assertAlmostEqual((SAL.max() - SAL.min()) / 7, 17_718, delta=1)   # 124/7 ~ 17.7 -> $20k
+
+    def test_class_percentages(self):                                   # the frequency table's "%" column
+        counts, _ = np.histogram(SAL, bins=L["hist_edges"])
+        self.assertEqual([round(100 * c / 600, 1) for c in counts], [26.0, 51.8, 14.8, 5.3, 1.2, 0.5, 0.3])
+        self.assertEqual(round(100 * L["p_40_60k"]), 52)                 # section 14: "about fifty-two percent"
+
+    def test_payroll_total(self):                                       # s3b: "just under thirty-one million"
+        self.assertLess(600 * round(SAL.mean(), 0), 31_000_000)
+        self.assertGreater(600 * round(SAL.mean(), 0), 30_900_000)
+
+    def test_drinkers(self):                                            # slide "When the mean misleads"
+        d = np.loadtxt(RAW / "v01_drinkers.txt")
+        self.assertEqual(len(d), 50)
+        self.assertEqual((round(d.mean()), round(float(np.median(d)))), (50_627, 47_323))
+        after = np.append(d, V1["billionaire"])
+        self.assertEqual(round(after.mean()), 2_941_226_105)
+        self.assertEqual(round(float(np.median(after))), 47_761)
+        # section 4 s5b says "four hundred dollars"; the median really moved by 438
+        self.assertEqual(round(float(np.median(after) - np.median(d))), 438)
+
+    def test_anscombe_summary(self):                                    # slide: mean 9.0 / 7.50, var 11.0, r 0.816, y = 3 + 0.5x
+        for name, q in L["anscombe"].items():
+            x, y = np.array(q["x"]), np.array(q["y"])
+            self.assertEqual(len(x), 11)
+            self.assertAlmostEqual(x.mean(), 9.0)
+            self.assertAlmostEqual(y.mean(), 7.50, places=2)
+            self.assertAlmostEqual(x.var(ddof=1), 11.0)
+            self.assertAlmostEqual(np.corrcoef(x, y)[0, 1], 0.816, delta=0.001)   # IV is 0.8165
+            slope, icpt = np.polyfit(x, y, 1)
+            self.assertAlmostEqual(slope, 0.5, places=2)
+            self.assertAlmostEqual(icpt, 3.00, places=2)
+        x = np.array(L["anscombe"]["I"]["x"])
+        self.assertEqual(round(float(np.sqrt(x.var(ddof=1))), 1), 3.3)  # "std = 3.3"
+        self.assertEqual(round(0.816 ** 2, 2), 0.67)                    # "R^2 = 0.67"
+
+    def test_branch_medians(self):                                      # section 8 line 10
+        for b, want in zip(L["branches"], (11.8, 17.7, 29.5)):
+            self.assertEqual(round(float(np.median(A[f"waits_{b['name']}"])), 1), want)
+        iqrs = [b["iqrx"] for b in L["branches"]]
+        self.assertEqual(iqrs.index(max(iqrs)), 2)                      # C is the most variable
+
+    def test_nine_salaries_by_formula(self):                            # slide: Q1 40, Q3 56.5, IQR 16.5, fence 81.25
+        nine = sorted(L["nine"])
+        self.assertEqual(sum(nine), 453)
+        lo, hi = nine[:4], nine[5:]
+        q1, q3 = float(np.median(lo)), float(np.median(hi))
+        self.assertEqual((q1, nine[4], q3, q3 - q1), (40.0, 47, 56.5, 16.5))
+        self.assertEqual(q3 + 1.5 * (q3 - q1), 81.25)
+        self.assertEqual([x for x in nine if x > 81.25], [88])
+
+    def test_commute_variances(self):                                   # slide: 0.5 and 84.5
+        for xs, want in ((L["bus"], 0.5), (L["car"], 84.5)):
+            self.assertEqual(float(np.var(xs, ddof=1)), want)
+            self.assertEqual(float(np.mean(xs)), 30.0)
+
+    def test_birthday_values(self):                                     # slide 0.507; narration 12 / 51 / 97 / 99.9 / 71 %
+        def p(n):
+            return 1 - float(np.prod([(365 - k) / 365 for k in range(n)]))
+        self.assertEqual(round(p(23), 3), 0.507)
+        self.assertEqual([round(100 * p(n)) for n in (10, 23, 30, 50)], [12, 51, 71, 97])
+        self.assertGreater(p(70), 0.999)
+        self.assertEqual(min(n for n in range(1, 100) if p(n) > 0.5), 23)
+        self.assertEqual(23 * 22 // 2, 253)
+
+    def test_cards_and_die(self):                                       # slide "sixteen out of fifty-two", "thirty-six out of fifty-two"
+        self.assertEqual((13 + 4 - 1, 52 - (13 + 4 - 1)), (16, 36))
+        self.assertAlmostEqual(0.5 * (1 / 3), 1 / 6)                    # even x ">4" is independent
+        self.assertAlmostEqual(0.5 * (1 / 3), 1 / 6)                    # even x "<3" too
+
+    def test_bottle_theory_vs_run(self):                                # slide shows one run of 1000: 11 and 210 (theory 12.4 and 211)
+        from math import erf, sqrt
+        def out(k):
+            return 1 - erf(k / sqrt(2))
+        self.assertEqual((round(1000 * out(2.5), 1), round(1000 * out(1.25), 1)), (12.4, 211.3))
+        self.assertAlmostEqual(L["bottle_A_rejected"], 1000 * out(2.5), delta=3)
+        self.assertAlmostEqual(L["bottle_B_rejected"], 1000 * out(1.25), delta=10)
+
+
 if __name__ == "__main__":
     unittest.main()

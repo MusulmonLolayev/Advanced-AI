@@ -148,7 +148,7 @@ class S04Trace(Scene7):
             self.play(FadeIn(rule, shift=UP * 0.2), run_time=0.6)
         self.clear_all()
 
-        card = pause([label("m7_pause_daily"), label("m7_pause_which_articles")])
+        card = pause([label("m7l1_pause_daily"), label("m7l1_pause_which_articles")])
         with self.say("4.35") as (tr, t):
             self.play(FadeIn(card), run_time=0.6)
         self.hands_on()

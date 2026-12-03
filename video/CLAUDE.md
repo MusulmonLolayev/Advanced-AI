@@ -2,17 +2,25 @@
 
 Narrated Manim videos built from the same material as the slide decks.
 
+## The studio is in the Lectern repository
+The studio (the MCP server and tools, the worker and its job claimer, the render sandbox, the voice engines, the scene checker, the end-to-end
+suite) was moved to the Lectern repository's `worker/` on 2026-11-18, with its history; read that repository's `CLAUDE.md` and `worker/CLAUDE.md`
+before any studio work. This folder holds the instructor's lecture content and what only the course needs:
+narration, the label books, the scene kits and scenes, the captured numbers and their tests, the agent course.
+**Advanced AI is one workspace like any other** (the instructor's own): today's per-lecture kits (`m7_lecture04_kit.py`, ...) become that
+workspace's helper library when the lectures are imported into Lectern's store.
+The worker builds these lectures from this checkout while they are files: its unit sets `LECTERN_COURSE_REPO` (and `STUDIO_NARRATION`,
+`STUDIO_ROOT` for the out folder). The kits import the worker's modules (`common`, `lecture_kit`, `labels`, ...) from Lectern's `worker/`,
+which is put on the path BEFORE this folder; there is no second copy here.
+
+Environment for this folder's own scripts (`statistics/capture_lNN.py`, `m7/capture_lNN.py`, their tests): `uv` project (Python 3.12) is now in
+Lectern's `worker/`; run them with that venv (`<lectern>/worker/.venv/bin/python -m unittest discover -s statistics -p 'test_l02.py'`).
+Figures are generated separately by the `adv_ai` conda env: the two never mix.
+The tool scripts named below (`labels.py`, `check_lang.py`, `voice_check.py`, `revoice.py`, `listen_list.py`, `patch_audio.py`, `render.sh`, `join_parts.sh`)
+live in Lectern's `worker/`; where a command says `uv run python X.py`, run it from `~/projects/lectern/worker` with
+`LECTERN_COURSE_REPO` set to this repository (as the worker's unit does).
+
 ## Layout
-- `common.py` — speech service, `CourseScene`, style helpers, brand marks.
-- **Languages.** `languages.yaml` (loader `languages.py`) is the one list of the course's languages: names, script, edge
-  voices / rate / trim (`common.py` reads them from it), section-card word, opening chapter title. `builds.py` is the one
-  place that parses a build name (`[mK_]lectureNN_<lang>[_<engine>]`: `lecture01_uz_navoiy`, `m7_lecture01_ru`); never
-  test `endswith("_uz_navoiy")` or repeat the regex. A lecture's narration in a language is `narration/<stem>_<lang>.md`
-  (one language, same line ids as the primary language) or, for uz and en, the bilingual `<stem>.md`. New languages are
-  added in the studio (**+ add language** writes an empty skeleton), drafted by Claude, approved line by line at
-  the app's Script & languages screen (`/#mode=script&lecture=<stem>&lang=<code>`); `studio/linestatus.py` keeps who approved what and flags the same line in
-  the other languages "needs update" when one changes (`line_status` table, by hash). Studio-side details in `STATUS.md`. Phase 2: `check_lang.py` (preflight), `cues.py` (cue timing in any language),
-  `drafts.py` (watermark), `studio/buildlang.py` (the "Build video" job), `voice_check_lang.py` (whisper CER check).
 - **One video per lecture**, built like the slides: a lecture opening (one greeting), then Part 0, Part 1 … each with a
   part card, and inside each part one section per concept with a short section card. Sections say "keyingi/avvalgi
   boʻlim", never "video"; only the lecture's end points to the next lecture. Narration drafts live in
@@ -27,8 +35,6 @@ Narrated Manim videos built from the same material as the slide decks.
   The test caught a narration claim the
   numbers did not support ("the three hardest departments"), so run it after every narration edit.
 - `statistics/screens/figures/` — figures rasterised from the committed PDFs, cached so a video re-renders later.
-- `render.sh <module> [l|m|h|k]`, `check_edges.py <mp4>`. `JOBS=N` renders scenes in parallel (keep N <= 4 with
-  the Navoiy voice, whose server answers one request at a time); `ONLY="S03Histogram ..."` renders just those scenes.
 - Lecture N: `lectureNN.py` collects the scenes of `lectureNN_s00.py` … (one file per section; it re-tags their
   `__module__`, since manim only renders classes whose module name starts with the absolute-path name it gives the
   file it was handed). `lecture_kit.py` holds what every lecture shares — the narration parser, `LectureScene`
@@ -42,6 +48,12 @@ Narrated Manim videos built from the same material as the slide decks.
   to it, before coining a new one. After any label change run `uv run python labels.py`: it checks every `label()`
   call against the file (key, form, unused keys, ʻ/ʼ spelling) and rewrites the file in lecture order with a "where
   shown" comment per key. Narration stays in `narration/lectureNN.md`.
+- **A label is a term or a name, never a caption** (instructor, 2026-10-25): at most about four words — a diagram
+  node, an axis or column title, a chip, a card. Never a sentence of the narration put on screen: the voice already
+  says it, and every label is one more item the instructor approves per language (Lecture 2's first draft had 300,
+  most of them captions used once). The screen shows the content itself — code, schemas, the articles, numbers,
+  diagrams — and labels only name parts of it. Reuse an approved key from an earlier lecture instead of copying it
+  again under a new key. Aim for roughly 80–120 labels per lecture.
 - **A label is words only, never a value** (instructor's rule). The number comes from the captured data and is set
   beside the words: `tagged(value, words)` when both languages put the words on the same side ("40 talaba",
   "yaroqsiz: 11 / 1000"), as one line split into two objects so they share a baseline. Where the languages order
@@ -50,44 +62,19 @@ Narrated Manim videos built from the same material as the slide decks.
   names keep their number ("0-qism", "2-maʼruza", "1-bosqich"). `labels.py` rejects a `{placeholder}` in a label.
 - **Building sections in parallel:** each builder keeps its new labels in its own file in a scratch directory and
   renders with `LABEL_DRAFTS=<dir>`; `common.py` merges those files over `labels.yaml` and stops on a key defined two
-  ways. Merge them into `labels.yaml` (`labels.write`) before the full build. `label()` takes its key as a plain
-  string — for a loop over data keys, build a dict of labels once (`CUP_NAME` in `lecture03_kit.py`) so `labels.py`
-  can see every key. Seed the full build's voice cache by copying `out/<dev>/media/voiceovers/*` into
+  ways. Merge them into `labels.yaml` (`labels.write`) before the full build; no parking file survives it (Module 7's
+  eight were merged on 2026-11-13). **Key scheme:** `m7lN_<name>` for a word only Lecture N shows (title, parts, pause
+  questions, `ref_*`, verbatim `_scr_` text); a plain meaning name (`query`, `retriever`, `index`) for a word several
+  lectures show; `m7_<name>` for Module 7's older shared vocabulary; a key of another module with the same words and
+  meaning is reused, never copied; two meanings of one English word get two keys named by sense (`top` the numerator,
+  `top_rank` the first k). `label()` takes its key as a plain string — a key `labels.py` finds as a string constant in
+  a file that calls `label(k)` / `lab(k)` also counts as used (`for k in ("m7l5_retrieve", ...)`), but a loop over data
+  keys is clearer as a dict of labels built once (`CUP_NAME` in `lecture03_kit.py`). Seed the full build's voice cache by copying `out/<dev>/media/voiceovers/*` into
   `out/<lecture>/media/voiceovers/` (file names are relative), so no line is voiced twice.
 - A section file renders on its own while it is being written:
   `LANG_CODE=uz uv run --frozen manim -ql --media_dir out/l02dev_uz/media lecture02_s04.py S04Table`.
 
-## The studio (what the instructor uses)
-One address, `http://localhost:8081/` through the ssh tunnel (the server is `serve_presenter.py` on 8080): the React app in
-`studio/app` (built into `studio/static/app/`; `cd studio/app && npm run build`). Four screens: **Record** (the booth: picture,
-teleprompter, input meter, one take of a line with L or a whole session with R), **Edit** (takes, trims, the timeline, versions of a
-rewritten scene), **Script & languages** (lines and labels × languages: approve, edit, still fine, add a language, build a video;
-an Uzbek line is never voiced or built until approved), **Export** (voice cleaning, unrecorded lines, queue, finished exports,
-watch). Deep links: `/#mode=edit&lecture=lecture01&lang=uz&line=14`. The old pages' addresses (`/?m=7`, `/lecture?build=`,
-`/edit?build=`, `/watch`, `/narration`, `<build>/presenter/presenter.html`) redirect into it. The old HTML frontend is gone;
-`presenter.py` keeps writing `presenter/lines.json`, the silent video and an offline presenter page. `studio/run_tests.sh [fast]`.
-**Voice cleaning profiles** (`compose_recording.CLEAN`; `STUDIO_PROFILE`, `/api/process?clean=`, `/api/export?clean=`): **`cloned`
-is the default** for new recordings and for Export, then `deepfilter`, `voice`, `mild`, `strong`, `off`. `cloned` = the
-deepfilter voice re-spoken by CosyVoice2 voice conversion (`POST /vc` on the voice server, `~/navoiy-stack/work/tts_server.py`,
-port 8765; piece by piece, each piece fitted to its source length, so the file is exactly as long as the deepfilter one;
-`studio/media.py` `vc_pieces` / `convert_voice` / `vc_http`). **The voice server must be up** (the process job starts it if
-not; otherwise the job fails with "cloned voice: the voice server did not answer"). About 0.2 s of processing per second of
-audio. Edit > Recordings: "convert to cloned voice" per recording and "your voice / cloned voice" playback. Details: `STATUS.md`.
-
-## Environment
-`uv` project (Python 3.12). System deps: `ffmpeg`, `libcairo2-dev`, `libpango1.0-dev`, `pkg-config`.
-`uv` itself installed with `pip install --user uv`, not `curl | sh`.
-Figures are generated separately by the `adv_ai` conda env — the two never mix.
-
 ## Lessons (do not re-learn these)
-- **Manim cannot read matplotlib's SVG.** `SVGMobject` dies with `TypeError: object of type 'NoneType' has no len()` on a `<path>` with no `d`. Rasterise the committed PDF with `mutool draw -r 300` instead; `common.figure()` does this and caches the PNG. Video is raster anyway, so nothing is lost.
-- **An embedded chart is too small to read at video scale.** A 5.6in matplotlib figure shown 4.6 units tall puts its 8 pt legend at roughly 10 px on a 1080p frame. Use embedded figures only for callbacks; animate the hero chart natively in Manim, driving it from the same numbers in `statistics/raw/`.
-- **SoX is missing and that is fine** — `manim-voiceover` only needs it to time-stretch audio, which we never do. The warning is noise.
-- **`render.sh` must filter stderr when reading `SCENES`**, or the SoX warning lands in the scene list.
-- **The ffmpeg concat list needs absolute paths**, since ffmpeg resolves entries relative to the list file.
-- **`render.sh` must take each scene from the folder of the quality it just rendered** (`480p15/`, `1080p60/`...).
-  A bare `find -name S.mp4` picked a three-day-old 1080p scene over the fresh 480p one, and the concat silently
-  shipped the old video. It also checks the file is newer than the render's start.
 - **Text-only scenes are not a video.** Every scene draws the real data: the 600 salaries as a dot histogram, then as
   sorted bars that level to the mean; the mean as a rectangle whose area is the payroll; the 50 drinkers as a sorted
   row whose middle shifts by half a person. Words on screen are labels, not the content.
@@ -95,17 +82,6 @@ Figures are generated separately by the `adv_ai` conda env — the two never mix
   `narration/labels.yaml`, both picked by `LANG_CODE`;
   `common.at()` / `CourseScene.until()` time visuals to sentence starts by character share, since neither voice
   reports word timings.
-- **Voice caches are per scene** (`media/voiceovers/<Scene>/`): manim-voiceover appends to its cache index without a
-  lock, so parallel scenes sharing one cache would corrupt it.
-- **Cues may differ by language.** `self.cue(tr, t, k)` takes a sentence index, a phrase, or `{"en": .., "uz": ..}`;
-  sentences split on `. ? ! :`, and the Uzbek and English lines often split differently.
-- **Silent cards and transitions stay short** (section card 1.0 s, `clear_all` 0.5 s, 0.15 s after each line): voice clips carry their own
-  lead-in and tail, and anything over 2 s of silence that is not a hands-on pause is a defect.
-- **Scenes are joined with `join_parts.sh`, never a bare `concat -c copy`.** A scene's audio stops with its last clip
-  ~0.6 s before the picture ends; a copy-join left a hole in the audio timestamps at every join, and players clipped
-  the syllable before it (agent course, 3:21). Decoding such a file to raw samples silently closes the holes: that is
-  how `patch_audio.py` once slid Lecture 1's audio 46 s early. Check a build with
-  `ffprobe -select_streams a:0 -show_entries packet=pts_time` (no step > 50 ms), not by decoding.
 - **The agent course** (`agents_course*.py`, `narration/agents_course{,_ko}.md`, `labels_agents_course.yaml`) is English
   and Korean, edge-tts (Andrew; InJoon at +20 % with clip edges trimmed, since it reads ~40 % slower and pads 1.2 s),
   no corner mark (`LectureScene.BRAND = False`). Its testbed and runs live in `agents_course/` (see BUILDING.md).
@@ -119,21 +95,12 @@ Figures are generated separately by the `adv_ai` conda env — the two never mix
   band) instead of ~6 kHz («biz» is always clean). It varies with the take, not the flow checkpoint, prompt or
   spelling (tested 2026-10-13). Latin letter names («kyu», «ay kyu ar») are blurred too: four respellings failed both
   recognisers; the spoken term («birinchi kvartil», «kvartillararo oraliq») passed.
-- **The cloned voice pads its clips** with up to ~1.2 s of quiet at each end (edge-tts barely does). `NavoiyService`
-  trims both ends to 0.12 s (`common.trim_silence`); without it every section boundary in the Uzbek lecture was a
-  2.4-3.4 s gap.
 - **The cloned voice can stop early on a long run of repeated words** (Lecture 2's line of spelled decimals), and
-  its fixed seed repeats the same cut on every retry. `NavoiyService` then voices that line sentence by sentence and
-  joins the pieces with a 0.2 s breath; lines that voice whole are untouched.
-- **`tagged()` turns ligatures off**: Pango sets "fi" as one glyph, which shifted the split between number and words
-  ("1 haqiqiy firibgarlik"). Without ligatures a Text has one submobject per character, spaces included.
-- **Never name a local variable `label`**: it shadows the label function for the whole function body
-  (`UnboundLocalError`). The move to `labels.yaml` was checked by logging every string each scene hands to
-  `Text`/`MathTex` before and after, in both lectures and both languages: identical, so no re-render was needed.
-  That probe caught a key reused for two different labels.
-- **edge-tts can be refused outright** (HTTP 403 from speech.platform.bing.com on 2026-10-12, version 7.2.8 and the
-  latest alike; the clock was right and announcing a newer Edge version did not help). Lines already in a voice cache
-  still render; new English lines wait until the service answers again.
+  its fixed seed repeats the same cut on every retry. Since 2026-11-13 `NavoiyService` voices **every** line sentence by
+  sentence (`voice_split.voice_chunks`: cut at . ? ! only, two small sentences of at most 10 words share a request, a
+  sentence of at most 3 words joins its neighbour) and joins the pieces with `SENTENCE_GAP_S`; a long whole-line request
+  loses words in its middle (Lecture 4: «agent» right 75-82 % up to 55 words, 47 % above). Cache keys carry
+  `"split": "sentences-v1"` for Navoiy only; `revoice.py` and the revoice tools cut the same way.
 - **The cloned voice can also pause too long inside a line** (2.3 s between two sentences of Lecture 5's 10.9).
   `NavoiyService` now runs `common.cap_pauses` on every clip: silences over 0.8 s shrink to under a second, normal
   breaths (~0.4 s) stay. Clips cached before the fix keep their audio; cap one by hand with `cap_pauses(path)`.
@@ -153,35 +120,6 @@ Figures are generated separately by the `adv_ai` conda env — the two never mix
   fails a clip only when the recognisers lose words too. Softer signals put a clip on the **listen list**:
   `uv run python listen_list.py <build>` writes `<build>/listen_list.md`, each flagged line with its time in the
   final video, for the instructor to hear first. Every check is calibrated on the defects the instructor reported.
-- **Labels next to a curve get a black backing** (`add_background_rectangle`), or the curve runs through the text.
-- **`Indicate` grows a mobject by 20 %**, which pushed a full-width bell curve onto the frame edge; use
-  `scale_factor=1.04` on anything near full width.
-- **Nothing persistent may touch the frame edge.** `check_edges.py` flags bright pixels within 4 px of any border, so the brand mark is inset by `common.SAFE`. A full-width footer strip would flag every frame — branding lives in the opening bumper, the closing card, and that one inset mark.
-- **The editor's server must not queue a job while its request holds a write**: `with dbc() as c:` keeps an open
-  transaction, and `enqueue` writes through a second connection, so it waited 10 s on itself and failed with
-  "database is locked". `editor_post` collects jobs in `later` and runs them after the request's block commits.
-- **A recogniser's "different word" is not an extra word.** rubaistt heard «son emas balki» as «sonimiz va»; cutting
-  the mismatch would cut words the instructor said. `timeline.script_check` keeps inserts (cuttable), deletes
-  (missing) and replacements (shown, never cut) apart. It also splits «boʻladi» at the apostrophe; words_worker
-  joins a piece that starts with one back onto the word before.
-- **Rewriting a line re-renders its whole scene**, so every later line of the video moves: recordings made against the
-  old line list would point at the wrong picture. Merging a version (`studio/versions.py`) moves them
-  (`timeline.remap_events`: each position keeps its offset inside its line) and keeps the old events beside them; a
-  failed merge puts back only what it changed (a `before_merge` backup left by an earlier merge is never restored),
-  then joins again, since presenter.py reads the line timings from the padded scenes in `joined/`.
-- **A picture shorter than its voice broke the whole editor** (2026-10-19): `segments()` dropped spans under 20 ms
-  (two presses 8 ms apart) from the picture but not from the voice. No span is dropped now, and `edit_list` pads a
-  mismatch instead of asserting.
-- **A cue has no word for a new language.** `cues.py` places it from the line's reference-language text (same sentence and
-  share, else the same share of the line); en and uz still read their own form, asserted on every real (line, cue) pair
-  (`studio/test_cues.py`). A cue that maps badly gets `narration/<stem>_<lang>.cues.yaml`. Run `check_lang.py <lecture> <lang>`
-  before a build: it lists labels without the language's form, empty lines, words-on-screen dicts and cues a render would stop on.
-- **`label()` / `by_lang()` never fall back to another language** (`NoForm` names the missing one). A `LABEL_DRAFTS` file may add
-  a language to an existing key; a form both files hold must match.
-- **edge-tts sometimes answers nothing** (`NoAudioReceived`, ru, 2026-10-21: the same text worked a minute later), so
-  `EdgeTTSService` retries it; its truncation guard counts words (5 a second) or, for zh, characters (`languages.yaml` `guard`).
-- **A draft build is tagged until every line and label of its language is approved** (`drafts.py`); Uzbek is refused by the
-  studio's build job instead (the instructor approves every Uzbek line before it is built).
 - **join_parts.sh prefixes `$PWD`** to its out-dir: call it with paths relative to video/.
 
 ## Rules carried over from the decks

@@ -73,8 +73,8 @@ Format per line: **UZ** (your voice) · *EN* (English track) · ▸ visual.
 7. **Dispersiyasi esa nol butun yuzdan yigirma ikki: nol butun yuzdan qirq toʻrtning yarmi. Umumiy qoida: oʻrtachaning dispersiyasi — sigma kvadratni en ga boʻlganimiz.**
    *Its variance is zero point two two: half of zero point four four. The general rule: the variance of the mean is sigma squared divided by n.*
    ▸ E[x̄] = μ,  Var(x̄) = σ²/n;  0.44 / 2 = 0.22
-7a. **Nega kamayadi? Bir mijoz koʻp olsa, ikkinchisi odatda kamroq oladi va oʻrtacha oʻrtaga qaytadi. Chetki holatlar kamdan-kam uchraydi: bitta mijoz ikki pishiriq olishi nol butun oʻndan bir, ikkala mijoz ham ikkitadan olishi esa bor-yoʻgʻi nol butun yuzdan bir.**
-   *Why does it shrink? When one customer takes a lot, the other usually takes less, and the average comes back towards the middle. Extremes become rare: one customer taking two pastries has probability zero point one, both customers taking two each only zero point zero one.*
+7a. **Nega kamayadi? Oʻrtacha chetki qiymatga chiqishi uchun ikkala mijoz ham bir vaqtda chetki miqdorda olishi kerak, bu esa ulardan bittasining shunday olishidan ancha kamroq roʻy beradi. Chetki holatlar kamdan-kam uchraydi: bitta mijoz ikki pishiriq olishi nol butun oʻndan bir, ikkala mijoz ham ikkitadan olishi esa bor-yoʻgʻi nol butun yuzdan bir.**
+   *Why does it shrink? An extreme average needs both customers to be extreme at once, and that is much rarer than one of them being so. Extremes become rare: one customer taking two pastries has probability zero point one, both customers taking two each only zero point zero one.*
    ▸ the bar at 2 shrinking from 0.1 (one customer) to 0.01 (the average of two)
 8. **Sunʼiy intellektda modelning test toʻplamidagi aniqligi ham tanlanma oʻrtachasi: boshqa test toʻplami boshqa aniqlik beradi.**
    *In AI, a model's accuracy on a test set is a sample mean too: a different test set gives a different accuracy.*
@@ -165,8 +165,8 @@ Format per line: **UZ** (your voice) · *EN* (English track) · ▸ visual.
 3. **Endi oʻttizta buyurtma olamiz va ular orasida nechta ofis buyurtmasi borligini sanaymiz. Birorta ham boʻlmasa, oʻrtacha bir butun oʻndan toʻrt. Bitta boʻlsa — ikki butun oʻndan yetti. Ikkita boʻlsa — toʻrt.**
    *Now take thirty orders and count the office runs among them. With none, the average is one point four. With one, two point seven. With two, four.*
    ▸ the table: runs 0, 1, 2 → totals 43, 81, 120 → averages 1.4, 2.7, 4.0
-4. **Har bir ofis buyurtmasi oʻrtachani taxminan bir butun oʻndan uchga oshiradi, yarimta buyurtma esa boʻlmaydi. Shuning uchun bir butun oʻndan toʻrt va ikki butun oʻndan yetti orasida hech qanday oʻrtacha yoʻq.**
-   *Each office run raises the average by about one point three, and there is no half a run. So no average exists between one point four and two point seven.*
+4. **Har bir ofis buyurtmasi oʻrtachani taxminan bir butun oʻndan uchga oshiradi, yarimta buyurtma esa boʻlmaydi. Shuning uchun bir butun oʻndan toʻrt va ikki butun oʻndan yetti orasiga deyarli hech qanday oʻrtacha tushmaydi.**
+   *Each office run raises the average by about one point three, and there is no half a run. So almost no average falls between one point four and two point seven.*
 5. **Oʻttizta buyurtma oʻrtachasining aniq taqsimoti silliq qoʻngʻiroq emas, balki orolchalar: har biri ichidagi ofis buyurtmalari soni bilan. Pishiriqlarda esa oʻsha en oʻttizda qoʻngʻiroq allaqachon tayyor.**
    *The exact distribution of the average of thirty orders is not a smooth bell but islands, one for each number of office runs inside. For pastries, at the same n of thirty, the bell is already there.*
    ▸ two panels at n = 30: pastries (a bell) and coffees (islands), each against the promised curve

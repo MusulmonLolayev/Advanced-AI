@@ -5,7 +5,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Working mode: plan and check here, implement in a Sonnet subagent
 
 The instructor's rule, to save tokens. The main session plans and checks, and a subagent on Sonnet 5 does the
-implementing (`Agent` tool, `model: "sonnet"`).
+implementing (`Agent` tool, `model: "sonnet"`). **Every subagent runs on Sonnet, for every kind of task, the Uzbek
+drafting included** (instructor, 2026-11-13): never Opus or another model for a subagent.
 - **Main session:** reads only what it needs to decide, then writes the plan. The plan names the files, the changes,
   the rules from this file that apply (terminology, the unit test for every number, the Uzbek approval rule) and the
   check that proves the work is done: which tests, which build, which numbers.
@@ -28,6 +29,14 @@ This is the authored course material for an "Advanced AI" course, split into one
 - **`agents/`** — Module 7 (AI Agents, Tool Use & Retrieval). Same Beamer-deck layout as `ml/` and `statistics/`, with its own theme/macros copy. `course-map.md` carries its capstone-project spec, model/cost baseline and per-lecture reading list.
   `agents/class_agent/` is the agent built live in class (one step per lecture, real Labor Code corpus — the English version uses two UK laws instead, `--law uk` — recorded runs that replay offline, `test_class_agent.py` asserting every quoted fact); each lecture's in-class plan is `agents/class_agent/sessions/lectureNN.md`.
 - **`overview/`** — a single standalone course-overview deck (not tied to one module): `overview/main.tex` `\input`s one file, `overview/content/course_overview.tex`, summarizing the course goal, the 8-module structure, and per-module topic breakdowns. Its own theme/macros copy, same as the other two directories. By design it avoids authoring-status language ("in progress", "fully authored", etc.) — it describes the planned syllabus, not what's currently drafted; `course-map.md` is where authoring status is tracked (per-module notes on which lectures are drafted vs. outline-only).
+
+- **`video/`** — the lecture videos' CONTENT: the approved narration (`video/narration/`), the label books, the scene kits and
+  scene files, the captured numbers with their unit tests (`video/statistics/`, `video/m7/`). The studio itself (worker, MCP tools,
+  render sandbox, voice engines, end-to-end suite) moved to the Lectern repository's `worker/` on 2026-11-18 (history kept); that
+  repository's `CLAUDE.md` and `worker/CLAUDE.md` carry its rules. Until the lectures are imported into Lectern's store the worker
+  builds them from this checkout (`LECTERN_COURSE_REPO` in the worker's unit names it), so a change to a kit or to `narration/`
+  is picked up on the worker's next job with no restart. Do not add product code to `video/`: it belongs in Lectern.
+  **Lectern (the studio) is its own repo: `~/projects/lectern`; product code is edited there, never here.**
 
 `course-map.md` (repo root) is the authoritative source for the full course structure (8 modules, 0-7), scope, what's intentionally excluded, and per-module authoring status — read it before adding or reordering material. Module 0 (`statistics/lectures/`) is complete — all 10 lectures, each split into two part files. Module 1 (`ml/lectures/`) has Lectures 1-10 of 14. Module 7 (`agents/lectures/`) is complete — all 8 lectures, each split into two part files (Lecture 1 is a single part). Modules 2-6 exist only as the outline in `course-map.md`. Assignments currently only cover Module 1 Lectures 1-7.
 
@@ -134,6 +143,25 @@ own voice, so it must sound like them, not like a translation. Apply these whene
     ogʻir dum; mini-batch → mini-paket; gradient descent → gradient tushishi; log-likelihood → logarifmik haqiqatga
     oʻxshashlik; maximum likelihood estimation → maksimal haqiqatga oʻxshashlik usuli; estimate → baho;
     cross-entropy → kross-entropiya; mean squared error → oʻrtacha kvadratik xato.
+  - Law (Module 7, instructor 2026-11-11): an article of a law → **modda** («182-modda»), never «maqola» (an article
+    in a journal); a law → **qonun**; the Labor Code → **Mehnat kodeksi**, as the corpus writes it.
+  - Module 7 (instructor 2026-11-11): fine-tuning → **qoʻshimcha oʻqitish (fine-tuning)**, the English term in brackets
+    after the Uzbek one; action space → **harakatlar fazosi**; pipeline stays **pipeline**.
+  - Module 7 Lecture 3 (instructor 2026-11-12): summarising → **xulosalash / xulosa qilish**; truncation → **kesib
+    tashlash** («qisqartirish» also possible); a sprint (a stage of the course project) → **bosqich** («1-bosqich»);
+    product and model names keep their English spelling in the narration too (**MemGPT**, not a respelling); spoken
+    letters in a formula («en», «key» for top k) are fine.
+  - Module 7, the voice (instructor 2026-11-13): **English spelling must be kept.** «agent» stays written «agent» in
+    the narration, never respelled for the cloned voice («eyjent»; the instructor compared both by ear and chose
+    «agent»). A clip that says it badly is voiced again (sentence by sentence, other seeds), never respelled.
+  - The cloned voice gets one sentence per request (instructor 2026-11-13): every line is voiced sentence by
+    sentence and the pieces joined; two small sentences may be joined into one request. Long requests garble words
+    (Lecture 4 Uzbek: «agent» heard right 47 % of the time in lines over 55 words, 75–82 % in shorter ones).
+  - Lectern's interface (instructor 2026-11-17): the Trash → **savat**; a take (one recording of a line) → **urinish**; a
+    narration line → **qator**; a picture → **rasm**; a scene → **lavha**; Advanced (settings, options) → **Kengaytirilgan**;
+    a workspace → **ish joyi** (chosen over «ish maydoni»: shorter to write). On 2026-11-26 the instructor approved the
+    whole Uzbek interface as drafted (`docs/uz_approval.md` in the Lectern repo: the register — buttons in «-sh», polite
+    «siz» — the glossary and every row); interface strings added later are drafts until approved.
   - Depth drafts (approved as written, 2026-10-13): sex (men/women) → **jins** (Lecture 2); click rate →
     **reklamani bosganlar ulushi** (Lecture 4).
   - Lecture 6 terms (approved as written): prior / posterior distribution → **aprior / aposterior taqsimot**; credible
@@ -167,6 +195,12 @@ own voice, so it must sound like them, not like a translation. Apply these whene
 - **Never translate word-for-word from English.** Write the sentence the way it would be said aloud in Uzbek: short
   active clauses, first-person-plural verbs, verb last. Example: "Toshkent qoʻshuv Samarqand, boʻlinsin ikki" (calque)
   → "Toshkent qoʻshuv Samarqand, va boʻlamiz ikkiga". Prefer "maʼnosi yoʻq" over "maʼnoga ega emas".
+- **Academic register, spoken.** Spoken does not mean colloquial: full sentences that name what they mean, no
+  conversational ellipsis (instructor, 2026-11-11). "Ours has three" → "Bizda bu toʻplam uchta harakatdan iborat",
+  never "Bizniki uchta". Prefer the fuller, connected sentence to the compressed one: in a blind ranking of 15 lines
+  (2026-11-11) the instructor chose the fuller version 13 times, e.g. "U … eʼlon boʻlib, … tuzilishini oʻz ichiga
+  oladi" over "Bu …ning taʼrifi: …", "Keyin argumentlarga oʻtamiz" over "Keyin argumentlar". Connectives (yaʼni,
+  biroq, demak) and clause-linking forms (-ib, boʻlib, oʻz ichiga oladi) are welcome; they are not padding.
 - **"We", not "you".** *Keling, …-aylik*, *tasavvur qilamiz*, *hisoblaymiz*, *misolimizda*. Videos open with
   "Assalomu alaykum, aziz doʻstlar"; transitions use "Xoʻp, endi", "Mana bu yerda", "Demak", "yaʼni"; a part ends with
   "Mana shu bilan … tugatamiz". Only the pause card ("Videoni toʻxtating") addresses the viewer directly. These come
@@ -175,5 +209,13 @@ own voice, so it must sound like them, not like a translation. Apply these whene
   (scan: `grep -nP '[\x{0400}-\x{04FF}\x{0131}]'`).
 - **Numbers are spelled out for the ear** ("ellik bir ming olti yuz oʻn uch dollar", "nol butun oʻndan besh") and
   must come from a captured script output, never retyped.
-- **The instructor approves every Uzbek line before it is voiced or built.** Show the draft (Uzbek with the English
-  alongside), apply their corrections, and record any new term or phrasing rule in this section.
+- **An approved line is not a reference translation.** The instructor approves under time pressure without
+  translating every line themselves (2026-11-11), so approved text is not ground truth for judging a translation or
+  a model; it can still hold a weaker word (action space was approved as «harakatlar toʻplami»; the academic term is
+  **harakatlar fazosi**). Fix such words when they are found, and flag them for approval.
+- **The instructor approves every Uzbek line before the final video.** Show the draft (Uzbek with the English
+  alongside), apply their corrections, and record any new term or phrasing rule in this section. A draft build is
+  allowed before approval, so the instructor can see the content and animation (instructor, 2026-10-25): it is voiced
+  and carries the draft tag (QORALAMA); only a video whose every line and label is approved is clean. Since 2026-11-19
+  (instructor) the tag is NOT burned into the video file: Lectern shows it as text over the player, and a draft is
+  burned with it only when someone downloads it, so a draft joins as fast as a final and no scene is re-encoded for it.
